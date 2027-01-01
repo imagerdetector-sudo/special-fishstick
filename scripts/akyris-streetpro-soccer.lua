@@ -1353,7 +1353,7 @@ local function isCurrentAkyris(lib)
     return type(lib) == "table"
         and type(lib.CreateWindow) == "function"
         and lib.DefaultLogo == AKYRIS_LOGO
-        and lib.Version == "2.0"
+        and lib.Version == "2.2"
 end
 
 local function loadAkyrisUI()
@@ -1383,6 +1383,15 @@ local function setCfg(key)
 end
 
 local win = Akyris:CreateWindow({
+    Name = "Akyris Hub",
+    Subtitle = "Street Pro Soccer",
+    Theme = "Red",
+    ToggleKey = Enum.KeyCode.RightShift,
+    Watermark = true,
+    KeybindHUD = true,
+    Blur = true,
+    AmbientGlow = true,
+    Size = Vector2.new(840, 550),
     Loader = {
         Enabled = true,
         Title = "Akyris Hub",
@@ -1390,15 +1399,6 @@ local win = Akyris:CreateWindow({
         Steps = { "Connecting...", "Building modules...", "Ready." },
         StepDelay = 0.05,
     },
-	Name = "Akyris Hub",
-	Subtitle = "Street Pro Soccer",
-	Logo = "rbxassetid://116079773028364",
-	Theme = "Red",
-	ToggleKey = Enum.KeyCode.RightControl,
-	Watermark = true,
-	KeybindHUD = true,
-	Blur = true,
-	Size = Vector2.new(840, 550),
 })
 S.gui = win and win.ScreenGui
 

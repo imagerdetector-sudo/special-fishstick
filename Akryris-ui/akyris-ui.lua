@@ -1858,13 +1858,13 @@ __AkyrisModules["core/Themes"] = function(require)
     function Themes.CreateManager(initialTheme)
         local manager = {
             Current = {},
-            Name = "Obsidian Glass",
+            Name = "Red",
             _bindings = {},
             _listeners = {},
             OnChanged = Services.Signal.new(),
         }
 
-        local base = Themes.Presets[initialTheme] or Themes.Presets["Obsidian Glass"]
+        local base = Themes.Presets[initialTheme] or Themes.Presets["Red"]
         if type(initialTheme) == "table" then
             base = initialTheme
             manager.Name = initialTheme.Name or "Custom"
@@ -1957,7 +1957,7 @@ __AkyrisModules["core/Themes"] = function(require)
                 return false
             end
 
-            local fallback = Themes.Presets["Obsidian Glass"]
+            local fallback = Themes.Presets["Red"]
             for k, v in pairs(fallback) do
                 self.Current[k] = preset[k] ~= nil and preset[k] or v
             end
@@ -7721,7 +7721,7 @@ __AkyrisModules["Akyris"] = function(require)
         ColorPresets = Themes.ColorPresets,
         ColorOrder = Themes.ColorOrder,
         Name = "Akyris Hub UI",
-        Version = "2.0",
+        Version = "2.2",
         DefaultTheme = "Red",
         DefaultColorPreset = "Red Gradient",
         DefaultLogo = Icons.DefaultLogo,

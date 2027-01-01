@@ -88,7 +88,7 @@ local function isCurrentAkyris(lib)
     return type(lib) == "table"
         and type(lib.CreateWindow) == "function"
         and lib.DefaultLogo == AKYRIS_DEFAULT_LOGO
-        and lib.Version == "2.0"
+        and lib.Version == "2.2"
 end
 local function readCache()
     if type(isfile) ~= "function" or type(readfile) ~= "function" then
@@ -2679,21 +2679,22 @@ local function redTheme()
 end
 local AKYRIS_LOGO = "rbxassetid://116079773028364"
 local Window = Akyris:CreateWindow({
-    Name = "Akyris TSB Script",
-    Theme = redTheme(),
-    Logo = AKYRIS_LOGO,
+    Name = "Akyris Hub",
+    Subtitle = "The Strongest Battlegrounds",
+    Theme = "Red",
     ToggleKey = Enum.KeyCode.RightShift,
-    Watermark = false,
-    KeybindHUD = false,
+    Watermark = true,
+    KeybindHUD = true,
     Blur = true,
     AmbientGlow = true,
+    Size = Vector2.new(840, 550),
     ConfigFolder = "AkyrisTSBHub",
     Loader = {
         Enabled = true,
-        Title = "Akyris TSB Script",
+        Title = "Akyris Hub",
         Subtitle = "loading modules",
         Steps = { "UI library: " .. tostring(akyrisSource), "Building modules...", "Ready." },
-        StepDelay = 0.02,
+        StepDelay = 0.05,
     },
 })
 if not Window then
