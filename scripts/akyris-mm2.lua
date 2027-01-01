@@ -22,24 +22,10 @@ local HttpService = game:GetService("HttpService")
 
 local LocalPlayer = Players.LocalPlayer
 local Camera = Workspace.CurrentCamera
--- The live mirror is checked first so the newest build always wins; the GitHub copy
--- is used only if the mirror is unreachable.
-local UI_URL = "https://work-1-hcgyixcewvijgxbz.prod-runtime.all-hands.dev/akyris-ui.lua"
-local UI_URL_FALLBACK = "https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/Akryris-ui/akyris-ui.lua"
+-- Carga la libreria desde el repo. Si quedo un modulo viejo en memoria, lo baja de nuevo.
+local AKYRIS_URL = "https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/Akryris-ui/akyris-ui.lua"
 local AKYRIS_LOGO = "rbxassetid://116079773028364"
-local CONFIG_PATH = "AkyrisHub_MM2_Config.json"
 
-local function getEnv()
-    if type(getgenv) == "function" then
-        local ok, env = pcall(getgenv)
-        if ok and type(env) == "table" then return env end
-    end
-    return _G
-end
-local env = getEnv()
-
--- Always resolves the CURRENT build: a module cached in the global env by an older
--- script is ignored, so the UI can never silently fall back to a stale copy.
 local function isCurrentAkyris(lib)
     return type(lib) == "table"
         and type(lib.CreateWindow) == "function"
@@ -47,22 +33,16 @@ local function isCurrentAkyris(lib)
 end
 
 local function loadAkyrisUI()
+    local env = getEnv()
     if isCurrentAkyris(env.AkyrisHub) then
         return env.AkyrisHub
     end
-    local lastError
-    for _, url in ipairs({ UI_URL, UI_URL_FALLBACK }) do
-        local ok, result = pcall(function()
-            local source = game:HttpGet(url, true)
-            return loadstring(source)()
-        end)
-        if ok and isCurrentAkyris(result) then
-            env.AkyrisHub = result
-            return result
-        end
-        lastError = ok and "la libreria descargada no es la nueva" or result
+    local lib = loadstring(game:HttpGet(AKYRIS_URL, true))()
+    if not isCurrentAkyris(lib) then
+        error("[Akyris] la libreria del repo no es la nueva (DefaultLogo = " .. tostring(lib and lib.DefaultLogo) .. ")", 0)
     end
-    error("[Akyris] no se pudo cargar la libreria nueva: " .. tostring(lastError), 0)
+    env.AkyrisHub = lib
+    return lib
 end
 
 local Akyris = loadAkyrisUI()

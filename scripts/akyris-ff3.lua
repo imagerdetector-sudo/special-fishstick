@@ -584,10 +584,8 @@ end
 
 -- Akyris library loader: always resolves the CURRENT build. A module left in the
 -- global env by an older script is ignored, so the UI you get is never a stale copy.
--- The live mirror is checked first so the newest build always wins; the GitHub copy
--- is used only if the mirror is unreachable.
-local AKYRIS_URL = "https://work-1-hcgyixcewvijgxbz.prod-runtime.all-hands.dev/akyris-ui.lua"
-local AKYRIS_FALLBACK = "https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/Akryris-ui/akyris-ui.lua"
+-- Carga la libreria desde el repo. Si quedo un modulo viejo en memoria, lo baja de nuevo.
+local AKYRIS_URL = "https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/Akryris-ui/akyris-ui.lua"
 local AKYRIS_LOGO = "rbxassetid://116079773028364"
 
 local function isCurrentAkyris(lib)
@@ -601,19 +599,12 @@ local function loadAkyrisUI()
     if isCurrentAkyris(env.AkyrisHub) then
         return env.AkyrisHub
     end
-    local lastError
-    for _, url in ipairs({ AKYRIS_URL, AKYRIS_FALLBACK }) do
-        local ok, result = pcall(function()
-            local source = game:HttpGet(url, true)
-            return loadstring(source)()
-        end)
-        if ok and isCurrentAkyris(result) then
-            env.AkyrisHub = result
-            return result
-        end
-        lastError = ok and "la libreria descargada no es la nueva" or result
+    local lib = loadstring(game:HttpGet(AKYRIS_URL, true))()
+    if not isCurrentAkyris(lib) then
+        error("[Akyris] la libreria del repo no es la nueva (DefaultLogo = " .. tostring(lib and lib.DefaultLogo) .. ")", 0)
     end
-    error("[Akyris] no se pudo cargar la libreria nueva: " .. tostring(lastError), 0)
+    env.AkyrisHub = lib
+    return lib
 end
 
 local Akyris = loadAkyrisUI()

@@ -1,37 +1,31 @@
-AKYRIS HUB - PAQUETE COMPLETO
-=============================
+AKYRIS HUB - PAQUETE ACTUALIZADO
+================================
 
-QUE HAY ACA
------------
-akyris-ui.lua            -> la libreria (va SUELTA, fuera de la carpeta scripts)
-scripts/akyris-mm2.lua           -> Murder Mystery 2
-scripts/akyris-streetpro-soccer.lua -> Street Pro Soccer
-scripts/akyris-ff3.lua           -> Football Fusion 3
-scripts/akyris-tsb.lua           -> The Strongest Battlegrounds
-
-COMO SE USA (lo mas simple)
+ARREGLO IMPORTANTE DEL LOGO
 ---------------------------
-Pega UNA sola linea en el executor. No pegues el archivo completo:
-si se corta al copiar, sale "Expected ')' ... got <eof>".
+La libreria le pasaba a la ImageLabel una URL de internet
+(https://.../logo-akiris.png). Roblox NO puede mostrar URLs http en una
+ImageLabel: por eso el cuadro del splash y el del mini logo quedaban vacios
+(el cuadro rojo sin nada adentro).
+Ahora la imagen solo usa rbxassetid y rbxthumb (que si son validas), y el PNG
+se sigue bajando aparte a un archivo local cuando el executor lo permite.
 
-MM2:
-loadstring(game:HttpGet("https://work-1-hcgyixcewvijgxbz.prod-runtime.all-hands.dev/akyris-mm2.lua"))()
+Otros arreglos incluidos
+------------------------
+- Splash: espera hasta 2,5 s a que el logo este pintado.
+- Boton X: cierra ventana + mini logo. Para reabrir: RightShift.
+- El boton minimizar ( _ ) deja el mini logo, ahora con el logo adentro.
 
-SOCCER:
-loadstring(game:HttpGet("https://work-1-hcgyixcewvijgxbz.prod-runtime.all-hands.dev/akyris-streetpro-soccer.lua"))()
+SUBI A TU REPO
+--------------
+Akryris-ui/akyris-ui.lua        <- libreria corregida
+Akryris-ui/logo-akiris.png      <- el logo (SIGUE FALTANDO en tu repo)
+scripts/akyris-mm2.lua
+scripts/akyris-streetpro-soccer.lua
+scripts/akyris-ff3.lua
+scripts/akyris-tsb.lua
+loader.lua / loader.txt
 
-FF3:
-loadstring(game:HttpGet("https://work-1-hcgyixcewvijgxbz.prod-runtime.all-hands.dev/akyris-ff3.lua"))()
-
-TSB:
-loadstring(game:HttpGet("https://work-1-hcgyixcewvijgxbz.prod-runtime.all-hands.dev/akyris-tsb.lua"))()
-
-QUE ESTA CONFIGURADO
---------------------
-- Tema rojo (Theme = "Red") en todos los scripts.
-- Logo: rbxassetid://116079773028364, en topbar, sidebar, dashboard,
-  keybinds, splash de carga y boton minimizado.
-- Los scripts bajan la libreria primero del espejo (siempre la ultima version)
-  y si falla usan tu GitHub. Nunca usan una copia vieja guardada.
-- Si quieres que tu repo tenga la ultima libreria, sube akyris-ui.lua
-  reemplazando el archivo del repo.
+LINEA PARA EJECUTAR
+-------------------
+loadstring(game:HttpGet("https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/loader.lua"))()

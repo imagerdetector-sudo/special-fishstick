@@ -78,7 +78,6 @@ end
 local PUBLISH_BASE = "https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/Akryris-ui/"
 local BUILD_VERSION = "1.0"
 local AKYRIS_SOURCES = {
-    "https://work-1-hcgyixcewvijgxbz.prod-runtime.all-hands.dev/akyris-ui.lua",
     PUBLISH_BASE .. "akyris-ui.lua",
 }
 local CACHE_FILE = "akyris_ui_v2.lua"

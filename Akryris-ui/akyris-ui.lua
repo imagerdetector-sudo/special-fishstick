@@ -1120,7 +1120,7 @@ __AkyrisModules["core/Icons"] = function(require)
 
     -- Transparent copy of the mark. The brand uploads carry a baked-in background, so the
     -- mirror is tried first and the assets stay as fallbacks (see LogoSources).
-    Icons.LogoMirror = "https://work-1-hcgyixcewvijgxbz.prod-runtime.all-hands.dev/logo-akiris.png"
+    Icons.LogoMirror = "https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/Akryris-ui/logo-akiris.png"
     Icons.LogoPreferMirror = false
 
     -- Executors that expose writefile/getcustomasset can serve the mark from a local file,
@@ -1142,7 +1142,13 @@ __AkyrisModules["core/Icons"] = function(require)
             if type(isfile) == "function" and isfile(fileName) then
                 return
             end
-            writefile(fileName, game:HttpGet(mirror))
+            local body = game:HttpGet(mirror)
+            -- A 404 or an HTML error page must never be written as the logo: it would
+            -- produce an undecodable asset and the image would stay blank.
+            if type(body) ~= "string" or #body < 1000 or body:sub(1, 4) ~= "\137PNG" then
+                error("bad image payload")
+            end
+            writefile(fileName, body)
         end)
         if not fetched then
             return nil
@@ -1155,9 +1161,7 @@ __AkyrisModules["core/Icons"] = function(require)
         return nil
     end
 
-    task.spawn(function()
-        pcall(Icons.BuildLocalAsset)
-    end)
+    pcall(Icons.BuildLocalAsset)
 
     local function logoDigits(value)
         return tostring(value or ""):match("(%d+)")
@@ -1200,14 +1204,9 @@ __AkyrisModules["core/Icons"] = function(require)
             table.insert(sources, "rbxthumb://type=Asset&id=" .. assetId .. "&w=420&h=420")
         end
 
-        local mirror = Icons.LogoMirror
-        if Icons.IsBrandLogoId(id) and mirror and mirror ~= "" then
-            if Icons.LogoPreferMirror then
-                table.insert(sources, 1, mirror)
-            else
-                table.insert(sources, mirror)
-            end
-        end
+        -- ImageLabel only accepts rbxassetid/rbxthumb. The PNG mirror is downloaded to a
+        -- local file by BuildLocalAsset; handing the http url to Image would leave the
+        -- label blank forever, so it is deliberately not part of this list.
         return sources
     end
 
@@ -3820,12 +3819,19 @@ __AkyrisModules["features/Loader"] = function(require)
         })
         Services.Stroke(theme.Accent, 1, 0.45).Parent = logoBox
         local logoScale = Services.Create("UIScale", { Scale = 1, Parent = logoBox })
-        local logoHolder, logoGlow = Icons.BuildLogo(logoBox, theme.Accent, theme.AccentSecondary, 88, options.Logo, theme.AccentTertiary)
+        local logoHolder, logoGlow, logoImg = Icons.BuildLogo(logoBox, theme.Accent, theme.AccentSecondary, 88, options.Logo, theme.AccentTertiary)
         -- The mark is wide, so the splash badge is wide too: the tile wraps the logo
         -- instead of leaving a square of empty space around it.
         logoHolder.Size = UDim2.fromScale(1, 1)
         if logoGlow then
             logoGlow.Size = UDim2.fromScale(1, 1)
+        end
+        if logoImg then
+            local deadline = os.clock() + 2.5
+            while logoImg.Parent and logoImg.IsLoaded ~= true and os.clock() < deadline do
+                task.wait(0.03)
+            end
+            logoImg.ImageTransparency = 0
         end
 
         Services.Create("TextLabel", {
@@ -9118,7 +9124,7 @@ __AkyrisModules["Akyris"] = function(require)
             setBlur(false)
             windowScale.Scale = userScale
             shell.Visible = false
-            miniPill.Visible = true
+            miniPill.Visible = false
         end
 
         function Window:Restore()
@@ -9332,8 +9338,23 @@ __AkyrisModules["Akyris"] = function(require)
                 Window:Restore()
             end
         end)
-        closeBtn.MouseButton1Click:Connect(function()
+        local closeGuard = 0
+        local function requestClose()
+            local now = os.clock()
+            if now - closeGuard < 0.25 then
+                return
+            end
+            closeGuard = now
             Window:Hide()
+        end
+        closeBtn.MouseButton1Click:Connect(requestClose)
+        closeBtn.Activated:Connect(requestClose)
+        -- Touch and gamepad taps do not always raise MouseButton1Click on every executor
+        closeBtn.InputBegan:Connect(function(input)
+            if input.UserInputType == Enum.UserInputType.MouseButton1
+                or input.UserInputType == Enum.UserInputType.Touch then
+                requestClose()
+            end
         end)
 
         -- Global keybind handler (Toggle UI + Ctrl+K Command Palette + Esc)
