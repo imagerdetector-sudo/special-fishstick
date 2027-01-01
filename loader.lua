@@ -21,10 +21,10 @@ end
 
 local env = globalEnv()
 
-local function notify(title, text, duration)
+local function notify(text, duration)
     pcall(function()
         game:GetService("StarterGui"):SetCore("SendNotification", {
-            Title = title,
+            Title = "Akyris Hub",
             Text = text,
             Duration = duration or 6,
         })
@@ -64,33 +64,34 @@ local function detect()
     return nil
 end
 
-local function run(entry)
-    if type(env.AkyrisLoaderUnload) == "function" then
-        pcall(env.AkyrisLoaderUnload)
-    end
-    local ok, source = pcall(function()
-        return game:HttpGet(entry.url, true)
-    end)
-    if not ok or type(source) ~= "string" or #source < 2000 or source:sub(1, 1) == "<" then
-        notify("Akyris Hub", "No se pudo bajar el script de " .. entry.name, 8)
-        return false
-    end
-    local compiled, chunk = pcall(loadstring, source, "=" .. entry.key)
-    if not compiled or type(chunk) ~= "function" then
-        notify("Akyris Hub", "El script no compila: " .. entry.name, 8)
-        return false
-    end
-    local ran = pcall(chunk)
-    if not ran then
-        notify("Akyris Hub", "Error al ejecutar " .. entry.name, 8)
-        return false
-    end
-    env.AkyrisLoaderGame = entry.key
-    notify("Akyris Hub", entry.name .. " cargado", 5)
-    return true
+local entry = detect()
+
+if not entry then
+    notify("This game is not supported yet.", 10)
+    notify("PlaceId " .. tostring(game.PlaceId) .. " may not be popular enough for now, but a script for it is coming soon.", 10)
+    return
 end
 
-local entry = detect()
-if entry then
-    run(entry)
+if type(env.AkyrisLoaderUnload) == "function" then
+    pcall(env.AkyrisLoaderUnload)
 end
+
+local ok, source = pcall(function()
+    return game:HttpGet(entry.url, true)
+end)
+
+if not ok or type(source) ~= "string" or #source < 2000 or source:sub(1, 1) == "<" then
+    notify("Could not download the script for " .. entry.name .. ". Check your connection and try again.", 10)
+    return
+end
+
+local compiled, chunk = pcall(loadstring, source, "=" .. entry.key)
+
+if not compiled or type(chunk) ~= "function" then
+    notify("The " .. entry.name .. " script failed to compile.", 10)
+    return
+end
+
+env.AkyrisLoaderGame = entry.key
+notify(entry.name .. " loaded", 5)
+chunk()

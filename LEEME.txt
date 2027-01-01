@@ -1,31 +1,45 @@
-AKYRIS HUB - PAQUETE ACTUALIZADO
-================================
+AKYRIS HUB - PACK RENOVADO (2027-01-01 18:37)
+==================================================
 
-ARREGLO IMPORTANTE DEL LOGO
----------------------------
-La libreria le pasaba a la ImageLabel una URL de internet
-(https://.../logo-akiris.png). Roblox NO puede mostrar URLs http en una
-ImageLabel: por eso el cuadro del splash y el del mini logo quedaban vacios
-(el cuadro rojo sin nada adentro).
-Ahora la imagen solo usa rbxassetid y rbxthumb (que si son validas), y el PNG
-se sigue bajando aparte a un archivo local cuando el executor lo permite.
+CONTENIDO
+---------
+Akryris-ui/akyris-ui.lua             libreria (rapida, sin comentarios)
+Akryris-ui/logo-akiris.png           el logo, 1680x936 con transparencia
+scripts/akyris-mm2.lua               Murder Mystery 2
+scripts/akyris-streetpro-soccer.lua  Street Soccer Pro
+scripts/akyris-ff3.lua               Football Fusion 3
+scripts/akyris-tsb.lua               The Strongest Battlegrounds
+loader.lua / loader.txt              loader automatico por PlaceId
+agents/                              4 agentes de bugs + 1 de rendimiento
 
-Otros arreglos incluidos
-------------------------
-- Splash: espera hasta 2,5 s a que el logo este pintado.
-- Boton X: cierra ventana + mini logo. Para reabrir: RightShift.
-- El boton minimizar ( _ ) deja el mini logo, ahora con el logo adentro.
+QUE TRAE ESTA VERSION
+---------------------
+- Splash rapido: 0,05 s por paso (antes 0,35 s), entrada 0,16 s, salida 0,14 s.
+- Sin comentarios en la libreria ni en los scripts. El codigo es el mismo:
+  se comparo el flujo de tokens antes/despues y se recompilo todo.
+- Loader: ya no muestra "error al ejecutar" cuando el script si corrio.
+- Loader: todos los mensajes en ingles.
+- Juego no soportado: "This game is not supported yet." +
+  "PlaceId X may not be popular enough for now, but a script for it is coming soon."
+- Logo: la imagen solo usa rbxassetid y rbxthumb (nunca una url http), que era
+  la razon por la que el cuadro del splash y el del mini logo salian vacios.
+- Boton X cierra la ventana y el mini logo. El boton minimizar deja el mini logo.
+- Para reabrir despues de cerrar: Shift derecho (RightShift).
 
-SUBI A TU REPO
---------------
-Akryris-ui/akyris-ui.lua        <- libreria corregida
-Akryris-ui/logo-akiris.png      <- el logo (SIGUE FALTANDO en tu repo)
-scripts/akyris-mm2.lua
-scripts/akyris-streetpro-soccer.lua
-scripts/akyris-ff3.lua
-scripts/akyris-tsb.lua
-loader.lua / loader.txt
+COMO SE USA
+-----------
+1. Subi estos archivos a tu repo con la misma estructura de carpetas.
+2. Pega en el executor:
 
-LINEA PARA EJECUTAR
--------------------
 loadstring(game:HttpGet("https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/loader.lua"))()
+
+PlaceId detectados:
+  142823291         Murder Mystery 2
+  119242658671952   Street Soccer Pro
+  82866880824588    Football Fusion 3
+  10449761463       The Strongest Battlegrounds
+
+IMPORTANTE
+----------
+Subi tambien Akryris-ui/logo-akiris.png. Si falta, la libreria no puede bajar
+el logo y cae al asset de Roblox, que tiene fondo negro pegado.

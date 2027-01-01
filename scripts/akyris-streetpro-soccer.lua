@@ -1342,10 +1342,10 @@ table.insert(S.conns, RunService.Heartbeat:Connect(function(dt)
 	end
 end))
 
--- Akyris UI
--- Akyris library loader: always resolves the CURRENT build. A module left in the
--- global env by an older script is ignored, so the UI you get is never a stale copy.
--- Carga la libreria desde el repo. Si quedo un modulo viejo en memoria, lo baja de nuevo.
+
+
+
+
 local AKYRIS_URL = "https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/Akryris-ui/akyris-ui.lua"
 local AKYRIS_LOGO = "rbxassetid://116079773028364"
 
@@ -1370,7 +1370,7 @@ end
 
 local Akyris = loadAkyrisUI()
 
--- Warm the logo before any window exists so the splash paints it on the first frame
+
 if Akyris.Icons and type(Akyris.Icons.BuildLocalAsset) == "function" then
     pcall(Akyris.Icons.BuildLocalAsset)
 end

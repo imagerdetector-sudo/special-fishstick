@@ -1,13 +1,13 @@
---[[
-    Akyris Hub — MM2 Role Edition (Full Build)
-    - Tabs: Sheriff, Murderer, Auto-Farm, Visuals, Players, Stats, Settings
-    - Vector Tab Icons: Gun (Sheriff), Blade (Murderer), Bars (Auto-Farm), Eye (Visuals), Users (Players), Chart (Stats), Gear (Settings)
-    - Settings: Save/Load/Reset Config, UI Color (syncs "A" button), UI Size
-    - Visuals: Low Graphics, World Tint, Weather, Role ESP + PlayerCards
-    - Stats: Coins, Gems, Level, XP to Next Level, Match Intel, Session Coins, FPS/Ping
-    - Auto-Farm: Single anti-kick toggle (22 st/s safe glide, dt cap, upright pose, map-clamped fallback)
-    - YARHM-style Auto-Shoot: Lock-on + click/tap anywhere while holding Gun shoots Murderer
-]]
+
+
+
+
+
+
+
+
+
+
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -22,7 +22,7 @@ local HttpService = game:GetService("HttpService")
 
 local LocalPlayer = Players.LocalPlayer
 local Camera = Workspace.CurrentCamera
--- Carga la libreria desde el repo. Si quedo un modulo viejo en memoria, lo baja de nuevo.
+
 local AKYRIS_URL = "https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/Akryris-ui/akyris-ui.lua"
 local AKYRIS_LOGO = "rbxassetid://116079773028364"
 
@@ -47,7 +47,7 @@ end
 
 local Akyris = loadAkyrisUI()
 
--- Warm the logo before any window exists so the splash paints it on the first frame
+
 if Akyris.Icons and type(Akyris.Icons.BuildLocalAsset) == "function" then
     pcall(Akyris.Icons.BuildLocalAsset)
 end
@@ -65,27 +65,27 @@ local Window = Akyris:CreateWindow({
 })
 if not Window then return end
 
--- Shared State
+
 local State = {
-    -- Sheriff
+    
     AutoGun = false, AutoGunReturn = true, GunDropESP = false,
     AutoShoot = false, AutoShootOnClick = true,
     LockRadius = 220, ShowLockCursor = true,
     ShootOffset = 2.6, PingMult = 1, InstaKillShoot = false,
     SheriffAimAtMurder = false, SpectateMurderer = false,
-    -- Murderer
+    
     KillAllMurdererOnly = false, KillDelay = 0.22,
     KillAura = false, KillAuraRange = 16,
     AutoKnifeThrow = false, ThrowRadius = 140,
     TrapESP = false, SpectateSheriff = false,
-    -- Auto-Farm (Single Anti-Kick Mode)
+    
     AutoCoins = false,
-    -- Visuals
+    
     SeeRoles = false, ShowPlayerCards = true, HideSelfESP = false, RoundTimer = false,
     Fullbright = false, LowGraphics = false,
     WorldTintEnabled = false, WorldTintColor = { 167, 139, 250 }, WorldTintStrength = 0.25,
     Weather = "Clear",
-    -- Players
+    
     Fly = false, FlySpeed = 50,
     InfJump = false, InfJumpCap2 = false,
     HitboxSize = 1, LoopHitbox = false, AggressiveHitbox = false,
@@ -93,11 +93,11 @@ local State = {
     CtrlClickTP = false, AimLock = false, AimTarget = nil,
     FlingTarget = nil, AntiFling = false,
     NoClip = false, AntiAfk = true,
-    -- Stats
+    
     StatsRefreshRate = 0.5,
     XpCurveBase = 100,
     XpCurveGrowth = 1.25,
-    -- Settings / UI
+    
     UIColor = { 139, 92, 246 },
     UIScale = 1.0,
 }
@@ -187,7 +187,7 @@ local function loadConfig()
     return true
 end
 
--- Custom vector tab icons (no emojis)
+
 local ICON_COLOR = Color3.fromRGB(167, 139, 250)
 local function clearIconHolder(tab)
     if not tab or not tab._button then return nil end
@@ -263,7 +263,7 @@ local function setVectorIcon(tab, kind)
     end
 end
 
--- Helpers
+
 local ROLE_COLORS = {
     Murderer = Color3.fromRGB(239, 68, 68),
     Sheriff  = Color3.fromRGB(59, 130, 246),
@@ -331,7 +331,7 @@ local function touchPart(part)
     end
 end
 
--- FlyUtility
+
 local Fly = {}
 do
     local active, speed, accel, curSpeed, dir = false, 50, 2, 0, Vector3.zero
@@ -380,7 +380,7 @@ do
     LocalPlayer.CharacterRemoving:Connect(stop)
 end
 
--- Lock-on Cursor
+
 local cursorGui = Instance.new("ScreenGui")
 cursorGui.Name = "AkyrisLockCursor"
 cursorGui.IgnoreGuiInset = true
@@ -402,7 +402,7 @@ lockTag.Size = UDim2.fromOffset(185, 18); lockTag.BackgroundColor3 = Color3.from
 lockTag.Font = Enum.Font.GothamBold; lockTag.TextSize = 10; lockTag.TextColor3 = Color3.new(1, 1, 1)
 Instance.new("UICorner", lockTag).CornerRadius = UDim.new(0, 6)
 
--- Tabs
+
 local sheriffTab  = Window:AddTab({ Name = "Sheriff",   Icon = "shield",    Title = "Sheriff Actions",  Badge = "LIVE" })
 local murdererTab = Window:AddTab({ Name = "Murderer",  Icon = "sword",     Title = "Murderer Actions", Badge = "LIVE" })
 local farmTab     = Window:AddTab({ Name = "Auto-Farm", Icon = "coins",     Title = "Coin Farm" })
@@ -419,7 +419,7 @@ setVectorIcon(playersTab,  "users")
 setVectorIcon(statsTab,    "chart")
 setVectorIcon(settingsTab, "gear")
 
--- MM2 Data & Helpers
+
 local mm2PlayerData = {}
 local coinCollectedRemote
 pcall(function()
@@ -503,7 +503,7 @@ local function fireSheriffAtMurderer(murderer)
     return true
 end
 
--- Sheriff Tab
+
 local sLeft = sheriffTab:AddSection({ Name = "Lock-On & Shooting", Side = "Left" })
 sLeft:AddToggle({ Name = "Auto-Shoot Lock (Click Anywhere)", Default = true, Flag = "SH_ShootClick", Callback = function(v) State.AutoShootOnClick = v end })
 sLeft:AddToggle({ Name = "Instant Auto-Fire Loop", Flag = "SH_Shoot", Callback = function(v) State.AutoShoot = v end })
@@ -536,7 +536,7 @@ sRight:AddButton({ Name = "Chat Murderer Name", Callback = function()
     end
 end })
 
--- Murderer Tab
+
 local muLeft = murdererTab:AddSection({ Name = "Elimination", Side = "Left" })
 muLeft:AddToggle({ Name = "Kill All (Murderer Only)", Flag = "MU_KillAll", Callback = function(v) State.KillAllMurdererOnly = v end })
 muLeft:AddSlider({ Name = "Kill Step Delay", Min = 0.1, Max = 1.5, Increment = 0.05, Default = 0.22, Suffix = "s", Flag = "MU_Delay", Callback = function(v) State.KillDelay = v end })
@@ -553,14 +553,14 @@ muRight:AddButton({ Name = "TP to Sheriff", Callback = function()
     if r then tp(r.CFrame * CFrame.new(0, 0, 2.2)) end
 end })
 
--- Auto-Farm Tab (Single Anti-Kick Option)
+
 local fLeft = farmTab:AddSection({ Name = "Coin Farm", Side = "Left" })
 local fRight = farmTab:AddSection({ Name = "Live Stats", Side = "Right" })
 local coinStat = fRight:AddStatCard({ Title = "Coins Collected", Value = "0", Trend = "Idle" })
 local roleStat = fRight:AddStatCard({ Title = "Round Roles", Value = "Scanning...", Trend = "Live" })
 fLeft:AddToggle({ Name = "Auto-Farm Coins", Flag = "FM_Coins", Callback = function(v) State.AutoCoins = v; coinStat:SetTrend(v and "Safe Active" or "Idle") end })
 
--- Visuals Tab
+
 local vLeft = visTab:AddSection({ Name = "ESP & Cards", Side = "Left" })
 local vRight = visTab:AddSection({ Name = "World, Tint & Weather", Side = "Right" })
 
@@ -659,7 +659,7 @@ local function applyWeather(mode)
 end
 vRight:AddDropdown({ Name = "Weather", Options = { "Clear", "Rain", "Snow", "Fog", "Storm" }, Default = "Clear", Flag = "VIS_Weather", Callback = applyWeather })
 
--- Players Tab
+
 local pLeft = playersTab:AddSection({ Name = "Movement & Hitbox", Side = "Left" })
 local pRight = playersTab:AddSection({ Name = "Targeting & Session", Side = "Right" })
 pLeft:AddToggle({ Name = "OP Fly", Flag = "P_Fly", Callback = function(v) State.Fly = v; Fly.SetEnabled(v) end })
@@ -685,7 +685,7 @@ pRight:AddToggle({ Name = "CTRL+Click Teleport", Flag = "P_CCTP", Callback = fun
 pRight:AddToggle({ Name = "Anti-AFK", Default = true, Flag = "P_AFK", Callback = function(v) State.AntiAfk = v end })
 pRight:AddButton({ Name = "Server Hop", Style = "primary", Callback = function() TeleportService:Teleport(game.PlaceId, LocalPlayer) end })
 
--- Stats Tab
+
 local stLeft = statsTab:AddSection({ Name = "Economy & Level", Side = "Left" })
 local stRight = statsTab:AddSection({ Name = "Match & Session", Side = "Right" })
 local coinsCard       = stLeft:AddStatCard({ Title = "Coins", Value = "0", Trend = "Synced" })
@@ -802,7 +802,7 @@ end
 
 stLeft:AddButton({ Name = "Refresh Stats Now", Callback = refreshStatsTab })
 
--- Settings Tab (Config + UI Color + UI Size)
+
 local cfgSec = settingsTab:AddSection({ Name = "Config", Side = "Left" })
 local uiSec  = settingsTab:AddSection({ Name = "UI Appearance", Side = "Right" })
 cfgSec:AddButton({ Name = "Save Config", Style = "primary", Callback = function()
@@ -829,7 +829,7 @@ uiSec:AddSlider({ Name = "UI Size", Min = 0.75, Max = 1.25, Increment = 0.05, De
     State.UIScale = v; applyUISettings()
 end })
 
--- Runtime
+
 local conns = {}
 local function track(c) table.insert(conns, c); return c end
 Window.OnDestroy:Connect(function()
@@ -839,7 +839,7 @@ Window.OnDestroy:Connect(function()
 end)
 track(Players.PlayerRemoving:Connect(clearCard))
 
--- YARHM-style click/tap anywhere while holding Gun shoots locked Murderer
+
 local lastShootClick = 0
 track(UserInputService.InputBegan:Connect(function(inp, proc)
     if not alive or not State.AutoShootOnClick then return end
@@ -854,7 +854,7 @@ track(UserInputService.InputBegan:Connect(function(inp, proc)
     end
 end))
 
--- Infinite jump
+
 local jumps, landed = 0, true
 track(UserInputService.JumpRequest:Connect(function()
     if not alive or not State.InfJump then return end
@@ -864,7 +864,7 @@ track(UserInputService.JumpRequest:Connect(function()
     hum:ChangeState(Enum.HumanoidStateType.Jumping); jumps += 1; landed = false
 end))
 
--- CTRL+Click TP
+
 track(UserInputService.InputBegan:Connect(function(inp, proc)
     if proc or not alive or not State.CtrlClickTP then return end
     if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) and inp.UserInputType == Enum.UserInputType.MouseButton1 then
@@ -879,7 +879,7 @@ track(LocalPlayer.Idled:Connect(function()
     if alive and State.AntiAfk then VirtualUser:CaptureController(); VirtualUser:ClickButton2(Vector2.new()) end
 end))
 
--- Stepped
+
 local lastSafePos = Vector3.zero
 track(RunService.Stepped:Connect(function()
     if not alive then return end
@@ -904,7 +904,7 @@ track(RunService.Stepped:Connect(function()
     end
 end))
 
--- RenderStepped
+
 local timerLbl
 track(RunService.RenderStepped:Connect(function(dt)
     if not alive then return end
@@ -978,7 +978,7 @@ track(RunService.RenderStepped:Connect(function(dt)
     end
 end))
 
--- Hitbox loop
+
 task.spawn(function()
     while alive do
         if State.LoopHitbox and State.HitboxSize > 1 then
@@ -1000,7 +1000,7 @@ task.spawn(function()
     end
 end)
 
--- Sheriff & Murderer loop
+
 local function equipTool(names)
     local char = LocalPlayer.Character
     local bp = LocalPlayer:FindFirstChildOfClass("Backpack")
@@ -1094,7 +1094,7 @@ task.spawn(function()
     end
 end)
 
--- Single Safe Anti-Kick Coin Farm Loop (22 st/s, dt-capped, upright R6-style pose, map-clamped fallback)
+
 task.spawn(function()
     local SAFE_SPEED = 22
     local SAFE_DIST_FROM_MURDERER = 24
@@ -1178,7 +1178,7 @@ task.spawn(function()
                 return false
             end
 
-            -- Cap dt so lag spikes never trigger an invalid-position jump
+            
             local dt = math.min(RunService.Heartbeat:Wait(), 0.05)
             local step = math.min(dist, SAFE_SPEED * dt)
             local nextPos = curPos + (delta.Unit * step)
@@ -1288,7 +1288,7 @@ task.spawn(function()
     setUprightPose(false)
 end)
 
--- Stats updater
+
 task.spawn(function()
     while alive do
         pcall(refreshStatsTab)

@@ -1,41 +1,41 @@
 local Akyris = (function()
---[[
-    ╔══════════════════════════════════════════════════════════════╗
-    ║                       AKYRIS HUB UI                          ║
-    ║        Private Internal Roblox Luau UI Library               ║
-    ║            Exclusively for Akyris Hub (Not Public)           ║
-    ╚══════════════════════════════════════════════════════════════╝
 
-    Quick start:
 
-        local Akyris = loadstring(game:HttpGet("<url of this script>"))()
 
-        local Window = Akyris:CreateWindow({
-            Name = "My Hub",
-            Subtitle = "beta",
-            Logo = "rbxassetid://116079773028364", -- optional, this is the default logo
-        })
 
-        local Tab = Window:AddTab({ Name = "Main" })
-        Tab:AddButton({ Name = "Run", Icon = "save", Callback = function() end })
-        Tab:AddToggle({ Name = "Enable", Flag = "myFlag", Callback = function(v) end })
 
-        Window:AddSettingsTab()          -- themes + gradients
-        Window:AddDashboardTab()         -- landing panel
-        Window:AddChangelogTab()         -- version notes
-        Window.Theme:SetTheme("Aurora Prism")
-        Window.Theme:SetColorPreset("Aurora Borealis")
 
-    Custom themes and gradients:
 
-        Akyris.RegisterTheme("My Theme", { Accent = Color3.fromRGB(255, 45, 60) }, true)
-        Akyris.RegisterColorPreset("My Gradient", {
-            Accent = Color3.fromRGB(255, 45, 60),
-            AccentSecondary = Color3.fromRGB(255, 92, 60),
-            AccentTertiary = Color3.fromRGB(200, 20, 40),
-        }, true)
-        Akyris.SetDefaultTheme("My Theme")
-]]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 local __AkyrisModules = {}
 local __AkyrisCache = {}
@@ -53,12 +53,12 @@ local function __AkyrisRequire(name)
     return result
 end
 
--- ── Module: core/Services ─────────────────────────────────────────
+
 __AkyrisModules["core/Services"] = function(require)
-    --[[
-        Akyris UI — Core Services, Signal, Maid, Instance Builder & Utilities
-        Executor-safe, Studio-safe, zero external dependencies.
-    ]]
+    
+
+
+
 
     local Services = {}
 
@@ -97,7 +97,7 @@ __AkyrisModules["core/Services"] = function(require)
     end
 
     function Services.GetGuiParent()
-        -- Priority: gethui() -> CoreGui (if accessible) -> PlayerGui
+        
         if typeof(gethui) == "function" then
             local ok, hui = pcall(gethui)
             if ok and hui then
@@ -248,7 +248,7 @@ __AkyrisModules["core/Services"] = function(require)
         return copy
     end
 
-    -- Lightweight Signal class
+    
     local Signal = {}
     Signal.__index = Signal
 
@@ -311,7 +311,7 @@ __AkyrisModules["core/Services"] = function(require)
 
     Services.Signal = Signal
 
-    -- Maid / Janitor cleanup tracker
+    
     local Maid = {}
     Maid.__index = Maid
 
@@ -364,7 +364,7 @@ __AkyrisModules["core/Services"] = function(require)
 
     Services.Maid = Maid
 
-    -- Declarative UI Instance Builder
+    
     function Services.Create(className, props, children)
         local inst = Instance.new(className)
         local parent = nil
@@ -434,13 +434,13 @@ __AkyrisModules["core/Services"] = function(require)
     return Services
 end
 
--- ── Module: core/Animation ─────────────────────────────────────────
+
 __AkyrisModules["core/Animation"] = function(require)
-    --[[
-        Akyris UI — Animation & Spring Physics Engine
-        Real damped harmonic oscillator springs (zero idle CPU), smooth tweens,
-        glass click ripples, and hover sheen micro-interactions.
-    ]]
+    
+
+
+
+
 
     local Services = require("core/Services")
 
@@ -448,7 +448,7 @@ __AkyrisModules["core/Animation"] = function(require)
     local TweenService = Services.TweenService
     local RunService = Services.RunService
 
-    -- Active spring registry driven by a single RenderStepped connection
+    
     local activeSprings = {}
     local springConn = nil
     local springCount = 0
@@ -499,7 +499,7 @@ __AkyrisModules["core/Animation"] = function(require)
         end)
     end
 
-    -- Spring class supporting number, UDim2, Vector2, Color3
+    
     local Spring = {}
     Spring.__index = Spring
 
@@ -668,7 +668,7 @@ __AkyrisModules["core/Animation"] = function(require)
     Animation.Spring = Spring
     Animation.LerpColor = lerpColor
 
-    -- Preset tween curves tuned for silky Akyris motion
+    
     Animation.Presets = {
         Fast = { 0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out },
         Smooth = { 0.26, Enum.EasingStyle.Quint, Enum.EasingDirection.Out },
@@ -702,7 +702,7 @@ __AkyrisModules["core/Animation"] = function(require)
         return nil
     end
 
-    -- Fluid glass ripple originating from the exact click/tap position
+    
     function Animation.Ripple(parent, inputPos, color, transparency)
         if not parent then
             return
@@ -750,7 +750,7 @@ __AkyrisModules["core/Animation"] = function(require)
         end
     end
 
-    -- Subtle horizontal shake animation (used on invalid key / validation error)
+    
     function Animation.Shake(guiObject, amplitude, duration)
         if not guiObject then
             return
@@ -780,7 +780,7 @@ __AkyrisModules["core/Animation"] = function(require)
         end)
     end
 
-    -- Pulse highlight ring (used when jumping to an element from Command Palette)
+    
     function Animation.PulseHighlight(guiObject, accentColor)
         if not guiObject then
             return
@@ -829,20 +829,20 @@ __AkyrisModules["core/Animation"] = function(require)
     return Animation
 end
 
--- ── Module: core/Icons ─────────────────────────────────────────
+
 __AkyrisModules["core/Icons"] = function(require)
-    --[[
-        Akyris UI — Vector Primitives & Icon Resolver
-        Renders razor-sharp, resolution-independent geometric icons with zero asset
-        loading delay or moderation risk, while also supporting raw rbxassetid://
-        strings and curated Lucide-compatible aliases.
-    ]]
+    
+
+
+
+
+
 
     local Services = require("core/Services")
 
     local Icons = {}
 
-    -- Optional curated Unicode glyphs for crisp minimal iconography alongside geometric builders
+    
     Icons.Glyphs = {
         home = "⌂",
         house = "⌂",
@@ -929,7 +929,7 @@ __AkyrisModules["core/Icons"] = function(require)
         grid = "⊞",
     }
 
-    -- Pure-geometry icon builders for ultra-crisp chrome & UI symbols
+    
     function Icons.BuildChevron(parent, color, size, direction)
         size = size or 12
         local holder = Services.Create("Frame", {
@@ -1081,7 +1081,7 @@ __AkyrisModules["core/Icons"] = function(require)
         return holder, ring, stroke, handle
     end
 
-    -- Three-bar (hamburger / dashboard) icon drawn with frames so it never depends on fonts
+    
     function Icons.BuildBars(parent, color, size)
         size = size or 14
         local holder = Services.Create("Frame", {
@@ -1109,22 +1109,22 @@ __AkyrisModules["core/Icons"] = function(require)
         return holder
     end
 
-    -- Default Akyris Hub logo asset (topbar, sidebar dock, dashboard hero,
-    -- minimized pill, watermark and splash loader).
-    -- Single source of truth: change this id to swap the brand logo everywhere,
-    -- or pass options.Logo = "rbxassetid://..." / 123456789 to CreateWindow.
+    
+    
+    
+    
     Icons.DefaultLogo = "rbxassetid://116079773028364"
 
-    -- Extra asset ids tried when the default one does not load (same artwork).
+    
     Icons.LogoAltIds = { "96186624697347" }
 
-    -- Transparent copy of the mark. The brand uploads carry a baked-in background, so the
-    -- mirror is tried first and the assets stay as fallbacks (see LogoSources).
+    
+    
     Icons.LogoMirror = "https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/Akryris-ui/logo-akiris.png"
     Icons.LogoPreferMirror = false
 
-    -- Executors that expose writefile/getcustomasset can serve the mark from a local file,
-    -- which sidesteps asset permissions and the baked-in background of the uploads.
+    
+    
     function Icons.BuildLocalAsset()
         if Icons._LocalAsset ~= nil then
             return Icons._LocalAsset or nil
@@ -1143,8 +1143,8 @@ __AkyrisModules["core/Icons"] = function(require)
                 return
             end
             local body = game:HttpGet(mirror)
-            -- A 404 or an HTML error page must never be written as the logo: it would
-            -- produce an undecodable asset and the image would stay blank.
+            
+            
             if type(body) ~= "string" or #body < 1000 or body:sub(1, 4) ~= "\137PNG" then
                 error("bad image payload")
             end
@@ -1179,9 +1179,9 @@ __AkyrisModules["core/Icons"] = function(require)
         return false
     end
 
-    -- Ordered image sources for a logo spec. A brand id expands to every known upload,
-    -- each with the thumbnail service as a second chance, plus the transparent mirror.
-    -- Any other id is used as given, so custom logos never fall back to the brand mark.
+    
+    
+    
     function Icons.LogoSources(spec)
         local text = tostring(spec)
         local id = text:match("^rbxassetid://(%d+)") or text:match("^%d+$") or text:match("id=(%d+)")
@@ -1204,17 +1204,17 @@ __AkyrisModules["core/Icons"] = function(require)
             table.insert(sources, "rbxthumb://type=Asset&id=" .. assetId .. "&w=420&h=420")
         end
 
-        -- ImageLabel only accepts rbxassetid/rbxthumb. The PNG mirror is downloaded to a
-        -- local file by BuildLocalAsset; handing the http url to Image would leave the
-        -- label blank forever, so it is deliberately not part of this list.
+        
+        
+        
         return sources
     end
 
-    -- Builds the logo tile: gradient glow backing + the logo image, or the "A" lettermark
-    -- fallback when no asset id is available.
+    
+    
     function Icons.BuildLogo(parent, accent, accent2, size, customLogo, accent3)
         if typeof(accent2) == "number" then
-            -- Tolerate the short (parent, accent, size, customLogo) form
+            
             accent, accent2, size, customLogo = accent, nil, accent2, size
         end
         size = size or 22
@@ -1282,8 +1282,8 @@ __AkyrisModules["core/Icons"] = function(require)
                 Services.Corner(math.max(3, math.floor(size * 0.24))),
             })
 
-            -- Visibility never depends on IsLoaded (some executors never report it): the
-            -- image is painted as soon as it arrives and IsLoaded only drives fallbacks.
+            
+            
             local sourceIndex = 1
             local loadedConn
 
@@ -1345,8 +1345,8 @@ __AkyrisModules["core/Icons"] = function(require)
     end
 
 
-    -- Icon atlas: sprite sheets of 48x48 cells.
-    -- Entries are { assetId, offsetX, offsetY }; rendered through ImageRectOffset/ImageRectSize.
+    
+    
     Icons.Atlas = {
             ["activity"] = { 16898612629, 514, 771 }, ["alert-circle"] = { 16898612629, 869, 0 },
             ["alert-triangle"] = { 16898612629, 771, 98 }, ["arrow-right"] = { 16898612629, 453, 820 },
@@ -1401,7 +1401,7 @@ __AkyrisModules["core/Icons"] = function(require)
             ["zap"] = { 16898613869, 918, 906 },
     }
 
-    -- Friendly names used across the components -> atlas entry names
+    
     Icons.IconAliases = {
             activity = "activity", aim = "crosshair", alert = "alert-circle", arrow = "arrow-right",
             bars = "menu", bell = "bell", blocks = "blocks", bolt = "zap",
@@ -1435,7 +1435,7 @@ __AkyrisModules["core/Icons"] = function(require)
             workflow = "workflow", x = "x", zap = "zap",
     }
 
-    -- Resolves an icon specifier (asset ID, URL, or alias) into a clean UI element inside parent
+    
     function Icons.Render(parent, icon, color, size, zIndex)
         size = size or 16
         if not icon or icon == "" then
@@ -1515,20 +1515,20 @@ __AkyrisModules["core/Icons"] = function(require)
     return Icons
 end
 
--- ── Module: core/Themes ─────────────────────────────────────────
+
 __AkyrisModules["core/Themes"] = function(require)
-    --[[
-        Akyris Hub UI — Theme Engine (Private / Internal)
-        64 handcrafted full theme presets with clean solid accent colors and
-        matching tinted surfaces. Live reactive binding updates every element smoothly.
-    ]]
+    
+
+
+
+
 
     local Services = require("core/Services")
     local Animation = require("core/Animation")
 
     local Themes = {}
 
-    -- Three-stop accent gradient used by buttons, bars, logo tiles and the splash emblem
+    
     function Themes.GradientSequence(theme)
         local a1 = theme.Accent or Color3.fromRGB(139, 92, 246)
         local a2 = theme.AccentSecondary or Color3.fromRGB(56, 189, 248)
@@ -1540,7 +1540,7 @@ __AkyrisModules["core/Themes"] = function(require)
         })
     end
 
-    -- Applies the live accent gradient to an instance and keeps it in sync with the theme
+    
     function Themes.ApplyGradient(instance, themeMgr, rotation)
         if not instance or not themeMgr then
             return nil
@@ -1575,7 +1575,7 @@ __AkyrisModules["core/Themes"] = function(require)
         local h, s, v = accent:ToHSV()
         local accentHover = Color3.fromHSV(h, math.clamp(s * 0.88, 0, 1), math.clamp(v * 1.12, 0, 1))
         local accentDark = Color3.fromHSV(h, math.clamp(s * 1.05, 0, 1), math.clamp(v * 0.45, 0, 1))
-        -- Hue-shifted companions give every preset a usable 3-stop accent gradient
+        
         local accentSecondary = Color3.fromHSV((h + 0.11) % 1, math.clamp(s * 0.92, 0, 1), math.clamp(v * 1.05, 0, 1))
         local accentTertiary = Color3.fromHSV((h + 0.23) % 1, math.clamp(s * 0.90, 0, 1), math.clamp(v * 1.05, 0, 1))
 
@@ -1648,9 +1648,9 @@ __AkyrisModules["core/Themes"] = function(require)
         }
     end
 
-    -- 64 handcrafted full theme presets (Original 10 + 54 additional presets), plus the "Red" default
+    
     local _themeDefs = {
-        -- Core Originals (10)
+        
         { "Obsidian Glass",   rgb(139, 92, 246),  rgb(10, 11, 16),   rgb(255, 255, 255), false },
         { "Aurora Prism",     rgb(99, 102, 241),  rgb(8, 12, 18),    rgb(165, 243, 252), false },
         { "Cyber Violet",     rgb(217, 70, 239),  rgb(12, 9, 19),    rgb(232, 180, 255), false },
@@ -1662,7 +1662,7 @@ __AkyrisModules["core/Themes"] = function(require)
         { "Crimson Core",     rgb(244, 63, 94),   rgb(14, 10, 12),   rgb(254, 205, 211), false },
         { "Solar Light",      rgb(99, 102, 241),  rgb(244, 246, 251), rgb(15, 23, 42),   true  },
 
-        -- Violets & Purples (7)
+        
         { "Electric Violet",  rgb(124, 58, 237),  rgb(11, 9, 18),    rgb(196, 181, 253), false },
         { "Amethyst Haze",    rgb(168, 85, 247),  rgb(14, 10, 22),   rgb(216, 180, 254), false },
         { "Royal Purple",     rgb(147, 51, 234),  rgb(13, 8, 20),    rgb(233, 213, 255), false },
@@ -1671,7 +1671,7 @@ __AkyrisModules["core/Themes"] = function(require)
         { "Phantom Indigo",   rgb(79, 70, 229),   rgb(9, 10, 20),    rgb(165, 180, 252), false },
         { "Midnight Plum",    rgb(107, 33, 168),  rgb(12, 7, 15),    rgb(216, 180, 254), false },
 
-        -- Blues & Cyans (7)
+        
         { "Ice Cyan",         rgb(34, 211, 238),  rgb(7, 13, 18),    rgb(165, 243, 252), false },
         { "Sapphire Glow",    rgb(37, 99, 235),   rgb(8, 11, 22),    rgb(147, 197, 253), false },
         { "Cobalt Wave",      rgb(29, 78, 216),   rgb(7, 10, 20),    rgb(191, 219, 254), false },
@@ -1680,7 +1680,7 @@ __AkyrisModules["core/Themes"] = function(require)
         { "Frost Glacier",    rgb(103, 232, 249), rgb(9, 15, 20),    rgb(207, 250, 254), false },
         { "Cerulean Pulse",   rgb(14, 165, 233),  rgb(8, 13, 19),    rgb(125, 211, 252), false },
 
-        -- Greens & Emeralds (6)
+        
         { "Jade Matrix",      rgb(5, 150, 105),   rgb(7, 14, 12),    rgb(110, 231, 183), false },
         { "Venom Lime",       rgb(132, 204, 22),  rgb(10, 14, 8),    rgb(217, 249, 157), false },
         { "Forest Glow",      rgb(22, 163, 74),   rgb(8, 14, 10),    rgb(134, 239, 172), false },
@@ -1688,7 +1688,7 @@ __AkyrisModules["core/Themes"] = function(require)
         { "Cyber Acid",       rgb(163, 230, 53),  rgb(11, 15, 9),    rgb(217, 249, 157), false },
         { "Seafoam Breeze",   rgb(110, 231, 183), rgb(8, 15, 14),    rgb(167, 243, 208), false },
 
-        -- Golds, Ambers & Oranges (6)
+        
         { "Liquid Gold",      rgb(234, 179, 8),   rgb(14, 12, 8),    rgb(254, 240, 138), false },
         { "Solar Flare",      rgb(249, 115, 22),  rgb(15, 10, 8),    rgb(253, 186, 116), false },
         { "Tangerine Glow",   rgb(251, 146, 60),  rgb(15, 11, 9),    rgb(254, 215, 170), false },
@@ -1696,7 +1696,7 @@ __AkyrisModules["core/Themes"] = function(require)
         { "Molten Copper",    rgb(234, 88, 12),   rgb(16, 10, 8),    rgb(253, 186, 116), false },
         { "Peach Sunset",     rgb(253, 186, 116), rgb(16, 11, 12),   rgb(254, 215, 170), false },
 
-        -- Reds, Roses & Pinks (7)
+        
         { "Ruby Flame",       rgb(225, 29, 72),   rgb(15, 8, 11),    rgb(253, 164, 175), false },
         { "Blood Moon",       rgb(185, 28, 28),   rgb(14, 7, 8),     rgb(252, 165, 165), false },
         { "Sakura Pink",      rgb(244, 114, 182), rgb(15, 10, 14),   rgb(251, 207, 232), false },
@@ -1705,7 +1705,7 @@ __AkyrisModules["core/Themes"] = function(require)
         { "Flamingo Neon",    rgb(249, 100, 175), rgb(16, 9, 15),    rgb(251, 207, 232), false },
         { "Velvet Rose",      rgb(190, 18, 60),   rgb(14, 7, 10),    rgb(253, 164, 175), false },
 
-        -- Iconic Dev & Aesthetic Palettes (9)
+        
         { "Dracula",          rgb(189, 147, 249), rgb(19, 20, 28),   rgb(248, 248, 242), false },
         { "Tokyo Night",      rgb(122, 162, 247), rgb(14, 15, 24),   rgb(192, 202, 245), false },
         { "Nord Frost",       rgb(136, 192, 208), rgb(18, 22, 29),   rgb(216, 222, 233), false },
@@ -1716,7 +1716,7 @@ __AkyrisModules["core/Themes"] = function(require)
         { "One Dark",         rgb(97, 175, 239),  rgb(18, 20, 25),   rgb(171, 178, 191), false },
         { "Everforest",       rgb(167, 192, 128), rgb(19, 23, 21),   rgb(211, 198, 170), false },
 
-        -- OLED, Stealth & Monochrome (6)
+        
         { "OLED Void",        rgb(255, 255, 255), rgb(4, 4, 6),      rgb(255, 255, 255), false },
         { "Carbon Slate",     rgb(148, 163, 184), rgb(12, 14, 18),   rgb(226, 232, 240), false },
         { "Platinum Frost",   rgb(226, 232, 240), rgb(13, 15, 20),   rgb(248, 250, 252), false },
@@ -1724,7 +1724,7 @@ __AkyrisModules["core/Themes"] = function(require)
         { "Phantom Gray",     rgb(161, 161, 170), rgb(11, 11, 13),   rgb(228, 228, 231), false },
         { "Void Eclipse",     rgb(99, 102, 241),  rgb(5, 6, 10),     rgb(165, 180, 252), false },
 
-        -- Bright Light & Pastel Themes (6)
+        
         { "Snow Drift",       rgb(59, 130, 246),  rgb(247, 249, 252), rgb(15, 23, 42),   true  },
         { "Rose Quartz",      rgb(225, 29, 72),   rgb(253, 242, 245), rgb(76, 5, 25),    true  },
         { "Mint Cream",       rgb(16, 185, 129),  rgb(240, 252, 247), rgb(6, 78, 59),    true  },
@@ -1741,7 +1741,7 @@ __AkyrisModules["core/Themes"] = function(require)
         table.insert(Themes.Order, def[1])
     end
 
-    -- 54 handcrafted 3-stop gradient palettes, applied on top of any theme
+    
     local _colorDefs = {
         { "Electric Violet", rgb(139, 92, 246), rgb(56, 189, 248), rgb(236, 72, 153) },
         { "Amethyst Haze", rgb(168, 85, 247), rgb(129, 140, 248), rgb(244, 114, 182) },
@@ -1807,7 +1807,7 @@ __AkyrisModules["core/Themes"] = function(require)
         table.insert(Themes.ColorOrder, name)
     end
 
-    -- Default look: fully red shell (dark warm base + red accent + red 3-stop gradient)
+    
     Themes.Presets["Red"] = {
         Name = "Red",
         Accent = rgb(255, 45, 60),
@@ -1871,7 +1871,7 @@ __AkyrisModules["core/Themes"] = function(require)
             manager.Current[k] = v
         end
 
-        -- Bind an instance property to a theme token key (updates live!)
+        
         function manager:Bind(instance, prop, tokenKey, transformFn)
             if not instance then
                 return instance
@@ -1892,7 +1892,7 @@ __AkyrisModules["core/Themes"] = function(require)
             return instance
         end
 
-        -- Register a custom callback triggered whenever theme or accent changes
+        
         function manager:Listen(fn)
             table.insert(self._listeners, fn)
             pcall(fn, self.Current)
@@ -1983,7 +1983,7 @@ __AkyrisModules["core/Themes"] = function(require)
             self:Apply(true)
         end
 
-        -- Applies one of Themes.ColorPresets (3-stop gradient) as the live accent
+        
         function manager:SetColorPreset(nameOrTbl)
             local preset = type(nameOrTbl) == "string" and Themes.ColorPresets[nameOrTbl] or nameOrTbl
             if type(preset) ~= "table" or typeof(preset.Accent) ~= "Color3" then
@@ -2010,12 +2010,12 @@ __AkyrisModules["core/Themes"] = function(require)
     return Themes
 end
 
--- ── Module: features/DragResize ─────────────────────────────────────────
+
 __AkyrisModules["features/DragResize"] = function(require)
-    --[[
-        Akyris UI — Smooth Damped Drag & Resize Controller
-        Supports Mouse & Touch, optional viewport clamping, and spring-smoothed motion.
-    ]]
+    
+
+
+
 
     local Services = require("core/Services")
     local Animation = require("core/Animation")
@@ -2233,14 +2233,14 @@ __AkyrisModules["features/DragResize"] = function(require)
     return DragResize
 end
 
--- ── Module: features/Config ─────────────────────────────────────────
+
 __AkyrisModules["features/Config"] = function(require)
-    --[[
-        Akyris Hub UI — Config Manager (Private / Internal)
-        JSON serialization & import/export for all flag types (bool, number, string,
-        array, Color3, RGBA table, EnumItem/KeyCode). Safe filesystem wrapper with
-        automatic in-memory fallback when running in Studio or sandboxed executors.
-    ]]
+    
+
+
+
+
+
 
     local Services = require("core/Services")
 
@@ -2339,7 +2339,7 @@ __AkyrisModules["features/Config"] = function(require)
             Extension = extension or ".json",
             FileSystemAvailable = hasFS(),
             _memoryStore = {},
-            _registry = {}, -- flag -> { Get = fn, Set = fn, Type = str }
+            _registry = {}, 
         }, Config)
 
         if self.FileSystemAvailable then
@@ -2372,7 +2372,7 @@ __AkyrisModules["features/Config"] = function(require)
     function Config:ResetToDefaults(silent)
         local count = 0
         for flag, entry in pairs(self._registry) do
-            -- Skip internal UI theme flags unless user wants full reset
+            
             if entry and entry.Default ~= nil and type(entry.Set) == "function" and not tostring(flag):match("^_Akyris") then
                 local ok = pcall(entry.Set, entry.Default, silent == true)
                 if ok then
@@ -2595,13 +2595,13 @@ __AkyrisModules["features/Config"] = function(require)
     return Config
 end
 
--- ── Module: features/Notify ─────────────────────────────────────────
+
 __AkyrisModules["features/Notify"] = function(require)
-    --[[
-        Akyris UI — Toast Notification Engine
-        Spring-animated glassmorphic notifications with severity accents, progress
-        bars, click-to-dismiss, optional action button, and max-stack pruning.
-    ]]
+    
+
+
+
+
 
     local Services = require("core/Services")
     local Animation = require("core/Animation")
@@ -2664,7 +2664,7 @@ __AkyrisModules["features/Notify"] = function(require)
 
             counter += 1
 
-            -- Prune oldest notification if stack limit exceeded
+            
             if #self._active >= self._maxStack then
                 local oldest = self._active[1]
                 if oldest and oldest.Dismiss then
@@ -2688,7 +2688,7 @@ __AkyrisModules["features/Notify"] = function(require)
             local card = Services.Create("Frame", {
                 Name = "Card",
                 AnchorPoint = Vector2.new(0, 0),
-                Position = UDim2.fromOffset(360, 0), -- starts offscreen right for spring slide-in
+                Position = UDim2.fromOffset(360, 0), 
                 Size = UDim2.new(1, 0, 0, 0),
                 AutomaticSize = Enum.AutomaticSize.Y,
                 BackgroundColor3 = theme.SurfaceElevated,
@@ -2704,7 +2704,7 @@ __AkyrisModules["features/Notify"] = function(require)
             local stroke = Services.Stroke(theme.Border, 1, 0.84)
             stroke.Parent = card
 
-            -- Soft top-down sheen so the glass reads as a raised surface
+            
             Services.Create("UIGradient", {
                 Color = ColorSequence.new({
                     ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
@@ -2714,7 +2714,7 @@ __AkyrisModules["features/Notify"] = function(require)
                 Parent = card,
             })
 
-            -- Colored left accent bar
+            
             Services.Create("Frame", {
                 Name = "AccentBar",
                 BackgroundColor3 = accentColor,
@@ -2727,7 +2727,7 @@ __AkyrisModules["features/Notify"] = function(require)
                 Services.Corner(4),
             })
 
-            -- Main content area
+            
             local body = Services.Create("Frame", {
                 Name = "Body",
                 BackgroundTransparency = 1,
@@ -2740,7 +2740,7 @@ __AkyrisModules["features/Notify"] = function(require)
                 Services.ListLayout(10, Enum.FillDirection.Horizontal, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Top),
             })
 
-            -- Icon badge
+            
             local iconBox = Services.Create("Frame", {
                 Name = "IconBox",
                 BackgroundColor3 = accentColor,
@@ -2755,7 +2755,7 @@ __AkyrisModules["features/Notify"] = function(require)
             Services.Stroke(accentColor, 1, 0.65).Parent = iconBox
             Icons.Render(iconBox, options.Icon or meta.Icon, accentColor, 14, 905)
 
-            -- Text column
+            
             local textCol = Services.Create("Frame", {
                 Name = "TextCol",
                 BackgroundTransparency = 1,
@@ -2857,7 +2857,7 @@ __AkyrisModules["features/Notify"] = function(require)
                 end)
             end
 
-            -- Close button
+            
             local closeBtn = Services.Create("TextButton", {
                 Name = "CloseBtn",
                 BackgroundTransparency = 1,
@@ -2871,7 +2871,7 @@ __AkyrisModules["features/Notify"] = function(require)
             Icons.BuildClose(closeBtn, theme.TextDim, 10)
             closeBtn.MouseButton1Click:Connect(dismiss)
 
-            -- Bottom countdown progress bar
+            
             local progressTrack = Services.Create("Frame", {
                 Name = "ProgressTrack",
                 AnchorPoint = Vector2.new(0, 1),
@@ -2892,7 +2892,7 @@ __AkyrisModules["features/Notify"] = function(require)
                 Parent = progressTrack,
             })
 
-            -- Spring slide-in
+            
             local slideSpring = Animation.Spring.new(360, 280, 26, function(x)
                 if card and card.Parent and not dismissed then
                     card.Position = UDim2.fromOffset(math.floor(x + 0.5), 0)
@@ -2900,7 +2900,7 @@ __AkyrisModules["features/Notify"] = function(require)
             end)
             slideSpring:SetTarget(0)
 
-            -- Allow clicking card to dismiss smoothly
+            
             local clickArea = Services.Create("TextButton", {
                 Name = "DismissOverlay",
                 BackgroundTransparency = 1,
@@ -2911,7 +2911,7 @@ __AkyrisModules["features/Notify"] = function(require)
             })
             clickArea.MouseButton1Click:Connect(dismiss)
 
-            -- Start countdown
+            
             if duration > 0 then
                 Animation.Tween(progressFill, {
                     Size = UDim2.fromScale(0, 1),
@@ -2939,14 +2939,14 @@ __AkyrisModules["features/Notify"] = function(require)
     return Notify
 end
 
--- ── Module: features/KeySystem ─────────────────────────────────────────
+
 __AkyrisModules["features/KeySystem"] = function(require)
-    --[[
-        Akyris Hub UI — Key System Gate Modal (Private / Internal)
-        Sleek glassmorphic authentication card shown before the main window.
-        Supports static key list, custom verification callback (e.g. HTTP API),
-        remember-key persistence, attempt counter, shake feedback, and Get Key button.
-    ]]
+    
+
+
+
+
+
 
     local Services = require("core/Services")
     local Animation = require("core/Animation")
@@ -2977,7 +2977,7 @@ __AkyrisModules["features/KeySystem"] = function(require)
         local saveKey = options.SaveKey ~= false
         local fileName = options.FileName or "AkyrisHubKey"
         local maxAttempts = tonumber(options.MaxAttempts) or 5
-        local verifyFn = options.Verify -- optional function(inputKey) -> bool, msg
+        local verifyFn = options.Verify 
         local keyLink = options.KeyLink or options.GetKeyUrl
 
         local storagePath = "AkyrisHub/" .. tostring(fileName):gsub("[^%w%-%_]", "") .. ".key"
@@ -3002,7 +3002,7 @@ __AkyrisModules["features/KeySystem"] = function(require)
             return false, "Invalid key. Try again."
         end
 
-        -- Check cached key first
+        
         if saveKey and type(isfile) == "function" and type(readfile) == "function" then
             local ok, exists = pcall(isfile, storagePath)
             if ok and exists then
@@ -3016,7 +3016,7 @@ __AkyrisModules["features/KeySystem"] = function(require)
             end
         end
 
-        -- Full-screen dimmed backdrop
+        
         local overlay = Services.Create("Frame", {
             Name = "AkyrisKeySystem",
             BackgroundColor3 = Color3.fromRGB(4, 5, 10),
@@ -3046,7 +3046,7 @@ __AkyrisModules["features/KeySystem"] = function(require)
         local cardScale = Services.Create("UIScale", { Scale = 0.90, Parent = card })
         Services.Stroke(theme.Border, 1, 0.84).Parent = card
 
-        -- Gradient top accent strip
+        
         Services.Create("Frame", {
             BackgroundColor3 = Color3.fromRGB(255, 255, 255),
             BorderSizePixel = 0,
@@ -3070,7 +3070,7 @@ __AkyrisModules["features/KeySystem"] = function(require)
             Services.ListLayout(14, Enum.FillDirection.Vertical),
         })
 
-        -- Header
+        
         local header = Services.Create("Frame", {
             BackgroundTransparency = 1,
             Size = UDim2.new(1, 0, 0, 42),
@@ -3153,7 +3153,7 @@ __AkyrisModules["features/KeySystem"] = function(require)
             })
         end
 
-        -- Input box
+        
         local inputWrap = Services.Create("Frame", {
             BackgroundColor3 = theme.Input,
             Size = UDim2.new(1, 0, 0, 42),
@@ -3261,13 +3261,13 @@ __AkyrisModules["features/KeySystem"] = function(require)
             end)
         end
 
-        -- Pop open card
+        
         local popSpring = Animation.Spring.new(0.90, 300, 22, function(s)
             cardScale.Scale = s
         end)
         popSpring:SetTarget(1)
 
-        -- Blocking coroutine result
+        
         local done = false
         local authorized = false
         local attempts = 0
@@ -3338,7 +3338,7 @@ __AkyrisModules["features/KeySystem"] = function(require)
             end
         end)
 
-        -- Wait until resolved (yields safely in Roblox Lua)
+        
         while not done do
             task.wait(0.05)
         end
@@ -3349,13 +3349,13 @@ __AkyrisModules["features/KeySystem"] = function(require)
     return KeySystem
 end
 
--- ── Module: features/Tooltip ─────────────────────────────────────────
+
 __AkyrisModules["features/Tooltip"] = function(require)
-    --[[
-        Akyris Hub UI — Floating Hover Tooltip System (Private / Internal)
-        Singleton glass tooltip pill that follows the pointer with a soft hover
-        delay and viewport clamping.
-    ]]
+    
+
+
+
+
 
     local Services = require("core/Services")
     local Animation = require("core/Animation")
@@ -3499,13 +3499,13 @@ __AkyrisModules["features/Tooltip"] = function(require)
     return Tooltip
 end
 
--- ── Module: features/KeybindHUD ─────────────────────────────────────────
+
 __AkyrisModules["features/KeybindHUD"] = function(require)
-    --[[
-        Akyris Hub UI — Active Keybinds HUD Overlay (Private / Internal)
-        Sleek draggable floating glass panel displaying every active Toggle/Hold
-        keybind in real time.
-    ]]
+    
+
+
+
+
 
     local Services = require("core/Services")
     local Icons = require("core/Icons")
@@ -3515,7 +3515,7 @@ __AkyrisModules["features/KeybindHUD"] = function(require)
 
     function KeybindHUD.CreateManager(screenGui, themeMgr, maid, initialVisible)
         local mgr = {
-            _entries = {}, -- id -> { Name, Key, Mode, Active, Row }
+            _entries = {}, 
             _visible = initialVisible == true,
         }
 
@@ -3736,13 +3736,13 @@ __AkyrisModules["features/KeybindHUD"] = function(require)
     return KeybindHUD
 end
 
--- ── Module: features/Loader ─────────────────────────────────────────
+
 __AkyrisModules["features/Loader"] = function(require)
-    --[[
-        Akyris Hub UI — Animated Splash / Hub Loader (Private / Internal)
-        Sleek pre-window glass loader with pulsing prism emblem, live step status,
-        and smooth spring-animated progress bar before fading into the main hub.
-    ]]
+    
+
+
+
+
 
     local Services = require("core/Services")
     local Animation = require("core/Animation")
@@ -3762,7 +3762,7 @@ __AkyrisModules["features/Loader"] = function(require)
             "Loading saved configuration...",
             "Ready to launch.",
         }
-        local stepDelay = tonumber(options.StepDelay) or 0.35
+        local stepDelay = tonumber(options.StepDelay) or 0.05
 
         local overlay = Services.Create("Frame", {
             Name = "AkyrisLoader",
@@ -3792,7 +3792,7 @@ __AkyrisModules["features/Loader"] = function(require)
         local cardScale = Services.Create("UIScale", { Scale = 0.88, Parent = card })
         Services.Stroke(theme.Border, 1, 0.82).Parent = card
 
-        -- Top accent strip
+        
         Services.Create("Frame", {
             Size = UDim2.new(1, 0, 0, 3),
             BackgroundColor3 = Color3.fromRGB(255, 255, 255),
@@ -3805,7 +3805,7 @@ __AkyrisModules["features/Loader"] = function(require)
             }),
         })
 
-        -- Brand emblem: the hub logo is the centrepiece of the splash
+        
         local logoBox = Services.Create("Frame", {
             Name = "LoaderLogo",
             AnchorPoint = Vector2.new(0.5, 0),
@@ -3820,14 +3820,14 @@ __AkyrisModules["features/Loader"] = function(require)
         Services.Stroke(theme.Accent, 1, 0.45).Parent = logoBox
         local logoScale = Services.Create("UIScale", { Scale = 1, Parent = logoBox })
         local logoHolder, logoGlow, logoImg = Icons.BuildLogo(logoBox, theme.Accent, theme.AccentSecondary, 88, options.Logo, theme.AccentTertiary)
-        -- The mark is wide, so the splash badge is wide too: the tile wraps the logo
-        -- instead of leaving a square of empty space around it.
+        
+        
         logoHolder.Size = UDim2.fromScale(1, 1)
         if logoGlow then
             logoGlow.Size = UDim2.fromScale(1, 1)
         end
         if logoImg then
-            local deadline = os.clock() + 2.5
+            local deadline = os.clock() + 0.6
             while logoImg.Parent and logoImg.IsLoaded ~= true and os.clock() < deadline do
                 task.wait(0.03)
             end
@@ -3900,9 +3900,9 @@ __AkyrisModules["features/Loader"] = function(require)
             Parent = card,
         })
 
-        Animation.Tween(cardScale, { Scale = 1 }, 0.30, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+        Animation.Tween(cardScale, { Scale = 1 }, 0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 
-        -- Gentle breathing pulse on the brand emblem while the steps run
+        
         local spinConn = nil
         if Services.RunService and Services.RunService.RenderStepped then
             local t = 0
@@ -3935,9 +3935,9 @@ __AkyrisModules["features/Loader"] = function(require)
         end
 
         Animation.Tween(cardScale, { Scale = 0.92 }, 0.22, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
-        Animation.Tween(card, { BackgroundTransparency = 1 }, 0.22)
-        Animation.Tween(overlay, { BackgroundTransparency = 1 }, 0.24)
-        task.wait(0.24)
+        Animation.Tween(card, { BackgroundTransparency = 1 }, 0.12)
+        Animation.Tween(overlay, { BackgroundTransparency = 1 }, 0.14)
+        task.wait(0.14)
         if overlay and overlay.Parent then
             overlay:Destroy()
         end
@@ -3946,13 +3946,13 @@ __AkyrisModules["features/Loader"] = function(require)
     return Loader
 end
 
--- ── Module: features/ColorPopover ─────────────────────────────────────────
+
 __AkyrisModules["features/ColorPopover"] = function(require)
-    --[[
-        Akyris Hub UI — Floating HSV+Alpha ColorPicker Popover (Private / Internal)
-        Exclusively for Akyris Hub Roblox Lua scripts (not for public).
-        Singleton floating popover anchored cleanly beside inline toggle swatches.
-    ]]
+    
+
+
+
+
 
     local Services = require("core/Services")
     local Animation = require("core/Animation")
@@ -3997,7 +3997,7 @@ __AkyrisModules["features/ColorPopover"] = function(require)
         local currentAnchor = nil
         local dragSV, dragHue, dragAlpha = false, false, false
 
-        -- SV square
+        
         local svSquare = Services.Create("TextButton", {
             Size = UDim2.new(1, -24, 0, 118),
             Position = UDim2.fromOffset(0, 0),
@@ -4057,7 +4057,7 @@ __AkyrisModules["features/ColorPopover"] = function(require)
         })
         Services.Stroke(Color3.fromRGB(255, 255, 255), 2, 0).Parent = svCursor
 
-        -- Hue bar
+        
         local hueBar = Services.Create("TextButton", {
             AnchorPoint = Vector2.new(1, 0),
             Position = UDim2.new(1, 0, 0, 0),
@@ -4093,7 +4093,7 @@ __AkyrisModules["features/ColorPopover"] = function(require)
             Parent = hueBar,
         }, { Services.Corner(3) })
 
-        -- Alpha bar
+        
         local alphaBar = Services.Create("TextButton", {
             Position = UDim2.fromOffset(0, 126),
             Size = UDim2.new(1, 0, 0, 12),
@@ -4122,7 +4122,7 @@ __AkyrisModules["features/ColorPopover"] = function(require)
             Parent = alphaBar,
         }, { Services.Corner(3) })
 
-        -- Hex box + close button
+        
         local bottom = Services.Create("Frame", {
             BackgroundTransparency = 1,
             Position = UDim2.fromOffset(0, 146),
@@ -4158,7 +4158,7 @@ __AkyrisModules["features/ColorPopover"] = function(require)
         }, { Services.Corner(6) })
         themeMgr:Bind(doneBtn, "BackgroundColor3", "Accent")
 
-        -- Quick preset dots
+        
         local presetRow = Services.Create("Frame", {
             BackgroundTransparency = 1,
             Position = UDim2.fromOffset(0, 178),
@@ -4321,13 +4321,13 @@ __AkyrisModules["features/ColorPopover"] = function(require)
     return ColorPopover
 end
 
--- ── Module: components/Helpers ─────────────────────────────────────────
+
 __AkyrisModules["components/Helpers"] = function(require)
-    --[[
-        Akyris Hub UI — Component Shared Helpers (Private / Internal)
-        Handles Search Indexing, Flag/Element separation, Tooltip attachment,
-        and reactive DependsOn conditional visibility.
-    ]]
+    
+
+
+
+
 
     local Helpers = {}
 
@@ -4351,12 +4351,12 @@ __AkyrisModules["components/Helpers"] = function(require)
             end
         end
 
-        -- Attach optional hover tooltip
+        
         if meta.Tooltip and ctx.Tooltip and meta.Frame then
             ctx.Tooltip:Attach(meta.Frame, meta.Tooltip)
         end
 
-        -- Reactive DependsOn conditional visibility
+        
         if meta.DependsOn ~= nil and meta.Frame and ctx.FlagChanged then
             local dep = meta.DependsOn
             local function evaluate()
@@ -4409,14 +4409,14 @@ __AkyrisModules["components/Helpers"] = function(require)
     return Helpers
 end
 
--- ── Module: components/Basic ─────────────────────────────────────────
+
 __AkyrisModules["components/Basic"] = function(require)
-    --[[
-        Akyris Hub UI — Basic Components (Private / Internal)
-        Provides Label, Divider, Paragraph (with optional Copy button & badge),
-        Button (ripple + Primary/Secondary/Danger + HoldToConfirm), and Toggle
-        (spring pill switch + inline Keybind & ColorPicker attachments).
-    ]]
+    
+
+
+
+
+
 
     local Services = require("core/Services")
     local Animation = require("core/Animation")
@@ -4431,7 +4431,7 @@ __AkyrisModules["components/Basic"] = function(require)
         Helpers.RegisterElement(ctx, meta)
     end
 
-    -- Helper for subtle glass card hover border/background response
+    
     local function attachHover(frame, themeMgr, baseToken, hoverToken, stroke)
         local hovered = false
         frame.MouseEnter:Connect(function()
@@ -4739,7 +4739,7 @@ __AkyrisModules["components/Basic"] = function(require)
         })
         return api
     end
-    -- Hero banner: brand logo tile + title/tagline + optional icon chips
+    
     function Basic.AddHero(container, ctx, options)
         options = options or {}
         local themeMgr = ctx.Theme
@@ -4762,7 +4762,7 @@ __AkyrisModules["components/Basic"] = function(require)
         })
         themeMgr:Bind(card, "BackgroundColor3", "SurfaceElevated")
 
-        -- Accent wash painted straight onto the card so the list layout keeps working
+        
         local wash = Services.Create("UIGradient", {
             Color = ColorSequence.new({
                 ColorSequenceKeypoint.new(0, t.Accent),
@@ -4992,7 +4992,7 @@ __AkyrisModules["components/Basic"] = function(require)
         options = options or {}
         local themeMgr = ctx.Theme
         local t = themeMgr.Current
-        local style = string.lower(tostring(options.Style or "default")) -- default | primary | danger | success
+        local style = string.lower(tostring(options.Style or "default")) 
         local hasDesc = options.Description and options.Description ~= ""
         local holdDuration = tonumber(options.HoldDuration) or 0
         local locked = options.Locked == true
@@ -5028,7 +5028,7 @@ __AkyrisModules["components/Basic"] = function(require)
         }, {
             Services.Corner(10),
         })
-        -- Primary/accent buttons get the live 3-stop accent gradient instead of a flat fill
+        
         if style == "primary" or style == "accent" then
             btn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
             local btnGrad = Services.Create("UIGradient", {
@@ -5056,7 +5056,7 @@ __AkyrisModules["components/Basic"] = function(require)
             themeMgr:Bind(stroke, "Color", "Border")
         end
 
-        -- Hold-to-confirm progress fill
+        
         local holdFill = nil
         if holdDuration > 0 then
             holdFill = Services.Create("Frame", {
@@ -5138,7 +5138,7 @@ __AkyrisModules["components/Basic"] = function(require)
             end
         end
 
-        -- Right subtle action chevron
+        
         local rightBox = Services.Create("Frame", {
             BackgroundTransparency = 1,
             AnchorPoint = Vector2.new(1, 0.5),
@@ -5154,10 +5154,10 @@ __AkyrisModules["components/Basic"] = function(require)
             end
         end
 
-        -- Hover / press scale feel
+        
         local btnScale = Services.Create("UIScale", { Scale = 1, Parent = btn })
         if style == "primary" or style == "accent" then
-            -- Gradients can't be re-tinted by Bind, so hover just brightens the whole fill
+            
             btn.MouseEnter:Connect(function()
                 Animation.Tween(btn, { BackgroundTransparency = 0.12 }, "Fast")
                 Animation.Tween(stroke, { Transparency = 0.45 }, "Fast")
@@ -5326,7 +5326,7 @@ __AkyrisModules["components/Basic"] = function(require)
             themeMgr:Bind(descLabel, "TextColor3", "TextDim")
         end
 
-        -- Soft glow halo behind switch when ON
+        
         local glow = Services.Create("Frame", {
             AnchorPoint = Vector2.new(1, 0.5),
             Position = UDim2.new(1, 3, 0.5, 0),
@@ -5340,7 +5340,7 @@ __AkyrisModules["components/Basic"] = function(require)
             Services.Corner(99),
         })
 
-        -- Pill switch track
+        
         local track = Services.Create("Frame", {
             AnchorPoint = Vector2.new(1, 0.5),
             Position = UDim2.new(1, 0, 0.5, 0),
@@ -5355,7 +5355,7 @@ __AkyrisModules["components/Basic"] = function(require)
         local trackStroke = Services.Stroke(value and t.Accent or t.Border, 1, value and 0.45 or 0.85)
         trackStroke.Parent = track
 
-        -- Spring-animated circular knob
+        
         local knob = Services.Create("Frame", {
             AnchorPoint = Vector2.new(0, 0.5),
             Position = UDim2.new(0, value and 22 or 3, 0.5, 0),
@@ -5390,7 +5390,7 @@ __AkyrisModules["components/Basic"] = function(require)
                 Animation.Tween(knob, { BackgroundColor3 = targetKnob }, 0.20)
                 Animation.Tween(trackStroke, { Color = targetStroke, Transparency = targetStrokeTrans }, 0.20)
                 Animation.Tween(glow, { BackgroundTransparency = targetGlowTrans }, 0.24)
-                -- Subtle squash-and-stretch impulse
+                
                 Animation.Tween(knob, { Size = UDim2.fromOffset(20, 14) }, 0.08)
                 task.delay(0.09, function()
                     if knob and knob.Parent then
@@ -5413,7 +5413,7 @@ __AkyrisModules["components/Basic"] = function(require)
 
         attachHover(card, themeMgr, "SurfaceElevated", "SurfaceHover", stroke)
 
-        -- Inline attachment strip placed left of the pill switch
+        
         local attachStrip = Services.Create("Frame", {
             Name = "InlineAttachments",
             BackgroundTransparency = 1,
@@ -5471,7 +5471,7 @@ __AkyrisModules["components/Basic"] = function(require)
             end,
         }
 
-        -- Inline Keybind pill attached directly to this Toggle row!
+        
         function api:AddKeybind(kbOpts)
             kbOpts = kbOpts or {}
             attachCount += 1
@@ -5588,7 +5588,7 @@ __AkyrisModules["components/Basic"] = function(require)
             }
         end
 
-        -- Inline Color swatch attached directly to this Toggle row!
+        
         function api:AddColorPicker(cpOpts)
             cpOpts = cpOpts or {}
             attachCount += 1
@@ -5692,14 +5692,14 @@ __AkyrisModules["components/Basic"] = function(require)
     return Basic
 end
 
--- ── Module: components/Interactive ─────────────────────────────────────────
+
 __AkyrisModules["components/Interactive"] = function(require)
-    --[[
-        Akyris Hub UI — Interactive Components (Private / Internal)
-        Provides Slider (smooth scrub + floating tooltip + editable box), Dropdown
-        (single & multi-select + live search + Refresh), Input, Keybind (wired to
-        KeybindHUD), and HSV ColorPicker (with optional Alpha bar & preset swatches).
-    ]]
+    
+
+
+
+
+
 
     local Services = require("core/Services")
     local Animation = require("core/Animation")
@@ -5724,9 +5724,9 @@ __AkyrisModules["components/Interactive"] = function(require)
             or input.UserInputType == Enum.UserInputType.Touch
     end
 
-    --------------------------------------------------------------------------------
-    -- SLIDER
-    --------------------------------------------------------------------------------
+    
+    
+    
     function Interactive.AddSlider(container, ctx, options)
         options = options or {}
         local themeMgr = ctx.Theme
@@ -5809,7 +5809,7 @@ __AkyrisModules["components/Interactive"] = function(require)
         local valStroke = Services.Stroke(t.Border, 1, 0.88)
         valStroke.Parent = valBox
 
-        -- Interactive track area
+        
         local hitArea = Services.Create("TextButton", {
             BackgroundTransparency = 1,
             AnchorPoint = Vector2.new(0, 1),
@@ -5866,7 +5866,7 @@ __AkyrisModules["components/Interactive"] = function(require)
         thumbStroke.Parent = thumb
         themeMgr:Bind(thumbStroke, "Color", "Accent")
 
-        -- Floating pill tooltip while scrubbing
+        
         local tooltip = Services.Create("TextLabel", {
             AnchorPoint = Vector2.new(0.5, 1),
             Position = UDim2.new(initialPct, 0, 0, -10),
@@ -5994,9 +5994,9 @@ __AkyrisModules["components/Interactive"] = function(require)
         return api
     end
 
-    --------------------------------------------------------------------------------
-    -- DROPDOWN (Single & Multi-Select + Live Search)
-    --------------------------------------------------------------------------------
+    
+    
+    
     function Interactive.AddDropdown(container, ctx, options)
         options = options or {}
         local themeMgr = ctx.Theme
@@ -6416,9 +6416,9 @@ __AkyrisModules["components/Interactive"] = function(require)
         return api
     end
 
-    --------------------------------------------------------------------------------
-    -- INPUT BOX
-    --------------------------------------------------------------------------------
+    
+    
+    
     function Interactive.AddInput(container, ctx, options)
         options = options or {}
         local themeMgr = ctx.Theme
@@ -6554,15 +6554,15 @@ __AkyrisModules["components/Interactive"] = function(require)
         return api
     end
 
-    --------------------------------------------------------------------------------
-    -- KEYBIND RECORDER (Keyboard + Mouse + Toggle / Hold / Always)
-    --------------------------------------------------------------------------------
+    
+    
+    
     function Interactive.AddKeybind(container, ctx, options)
         options = options or {}
         local themeMgr = ctx.Theme
         local t = themeMgr.Current
         local bound = options.Default or Enum.KeyCode.None
-        local mode = options.Mode or "Toggle" -- Toggle | Hold | Always
+        local mode = options.Mode or "Toggle" 
         local listening = false
         local activeState = false
 
@@ -6736,9 +6736,9 @@ __AkyrisModules["components/Interactive"] = function(require)
         return api
     end
 
-    --------------------------------------------------------------------------------
-    -- COLOR PICKER (HSV SV-Square + Hue Bar + Hex Input + Rainbow Toggle)
-    --------------------------------------------------------------------------------
+    
+    
+    
     function Interactive.AddColorPicker(container, ctx, options)
         options = options or {}
         local themeMgr = ctx.Theme
@@ -6823,7 +6823,7 @@ __AkyrisModules["components/Interactive"] = function(require)
         })
         Services.Stroke(Color3.fromRGB(255, 255, 255), 1, 0.72).Parent = swatch
 
-        -- Expanded picker body
+        
         local body = Services.Create("Frame", {
             BackgroundTransparency = 1,
             Position = UDim2.fromOffset(0, 40),
@@ -6833,7 +6833,7 @@ __AkyrisModules["components/Interactive"] = function(require)
             Services.Padding(2, 12, 12, 12),
         })
 
-        -- Saturation/Value square (pure layered UIGradient, zero external image needed!)
+        
         local svSquare = Services.Create("TextButton", {
             Size = UDim2.new(1, -28, 0, 114),
             Position = UDim2.fromOffset(0, 0),
@@ -6847,7 +6847,7 @@ __AkyrisModules["components/Interactive"] = function(require)
             Services.Corner(8),
         })
 
-        -- White horizontal gradient (saturation)
+        
         Services.Create("Frame", {
             Size = UDim2.fromScale(1, 1),
             BackgroundColor3 = Color3.fromRGB(255, 255, 255),
@@ -6863,7 +6863,7 @@ __AkyrisModules["components/Interactive"] = function(require)
             }),
         })
 
-        -- Black vertical gradient (value)
+        
         Services.Create("Frame", {
             Size = UDim2.fromScale(1, 1),
             BackgroundColor3 = Color3.fromRGB(0, 0, 0),
@@ -6893,7 +6893,7 @@ __AkyrisModules["components/Interactive"] = function(require)
         })
         Services.Stroke(Color3.fromRGB(255, 255, 255), 2, 0).Parent = svCursor
 
-        -- Hue slider bar
+        
         local hueBar = Services.Create("TextButton", {
             AnchorPoint = Vector2.new(1, 0),
             Position = UDim2.new(1, 0, 0, 0),
@@ -6930,7 +6930,7 @@ __AkyrisModules["components/Interactive"] = function(require)
             Services.Corner(3),
         })
 
-        -- Bottom row: Hex input + Rainbow toggle
+        
         local bottomRow = Services.Create("Frame", {
             BackgroundTransparency = 1,
             Position = UDim2.fromOffset(0, 124),
@@ -7066,7 +7066,7 @@ __AkyrisModules["components/Interactive"] = function(require)
             end
         end)
 
-        -- Preset swatches strip
+        
         local presetRow = Services.Create("Frame", {
             BackgroundTransparency = 1,
             Position = UDim2.fromOffset(0, hasAlpha and 182 or 158),
@@ -7095,7 +7095,7 @@ __AkyrisModules["components/Interactive"] = function(require)
             end)
         end
 
-        -- Optional Alpha / Opacity bar
+        
         local alphaFill, alphaThumb
         if hasAlpha then
             local alphaBar = Services.Create("TextButton", {
@@ -7220,13 +7220,13 @@ __AkyrisModules["components/Interactive"] = function(require)
     return Interactive
 end
 
--- ── Module: components/Extras ─────────────────────────────────────────
+
 __AkyrisModules["components/Extras"] = function(require)
-    --[[
-        Akyris Hub UI — Extra Telemetry & Navigation Components (Private / Internal)
-        Provides ProgressBar (spring gradient bar), StatCard (live KPI tile),
-        and Segmented control (sliding pill selector).
-    ]]
+    
+
+
+
+
 
     local Services = require("core/Services")
     local Animation = require("core/Animation")
@@ -7236,9 +7236,9 @@ __AkyrisModules["components/Extras"] = function(require)
 
     local Extras = {}
 
-    --------------------------------------------------------------------------------
-    -- PROGRESS BAR (Spring-animated gradient telemetry bar)
-    --------------------------------------------------------------------------------
+    
+    
+    
     function Extras.AddProgressBar(container, ctx, options)
         options = options or {}
         local themeMgr = ctx.Theme
@@ -7383,9 +7383,9 @@ __AkyrisModules["components/Extras"] = function(require)
         return api
     end
 
-    --------------------------------------------------------------------------------
-    -- STAT CARD (Live KPI Telemetry Card)
-    --------------------------------------------------------------------------------
+    
+    
+    
     function Extras.AddStatCard(container, ctx, options)
         options = options or {}
         local themeMgr = ctx.Theme
@@ -7511,9 +7511,9 @@ __AkyrisModules["components/Extras"] = function(require)
         return api
     end
 
-    --------------------------------------------------------------------------------
-    -- SEGMENTED CONTROL (Animated sliding pill selector)
-    --------------------------------------------------------------------------------
+    
+    
+    
     function Extras.AddSegmented(container, ctx, options)
         options = options or {}
         local themeMgr = ctx.Theme
@@ -7683,15 +7683,15 @@ __AkyrisModules["components/Extras"] = function(require)
     return Extras
 end
 
--- ── Module: Akyris ─────────────────────────────────────────
+
 __AkyrisModules["Akyris"] = function(require)
-    --[[
-        ╔══════════════════════════════════════════════════════════════╗
-        ║                       AKYRIS HUB UI                          ║
-        ║        Private Internal Roblox Luau UI Library               ║
-        ║            Exclusively for Akyris Hub (Not Public)           ║
-        ╚══════════════════════════════════════════════════════════════╝
-    ]]
+    
+
+
+
+
+
+
 
     local Services = require("core/Services")
     local Animation = require("core/Animation")
@@ -7741,7 +7741,7 @@ __AkyrisModules["Akyris"] = function(require)
         table.insert(list, 1, value)
     end
 
-    -- Registers a custom theme; pass first = true to surface it at the top of pickers
+    
     function Akyris.RegisterTheme(name, preset, first)
         if type(name) ~= "string" or type(preset) ~= "table" then
             return false
@@ -7757,7 +7757,7 @@ __AkyrisModules["Akyris"] = function(require)
         return true
     end
 
-    -- Registers a custom 3-stop gradient palette (Accent / AccentSecondary / AccentTertiary)
+    
     function Akyris.RegisterColorPreset(name, preset, first)
         if type(name) ~= "string" or type(preset) ~= "table" or typeof(preset.Accent) ~= "Color3" then
             return false
@@ -7796,7 +7796,7 @@ __AkyrisModules["Akyris"] = function(require)
         options.Theme = options.Theme or Akyris.DefaultTheme
         options.Logo = options.Logo or Akyris.DefaultLogo
 
-        -- Clean up previous singleton instance on script re-execution
+        
         if options.Singleton ~= false then
             local store = getGlobalStore()
             if store._AKYRIS_UI_ACTIVE and type(store._AKYRIS_UI_ACTIVE.Destroy) == "function" then
@@ -7825,7 +7825,7 @@ __AkyrisModules["Akyris"] = function(require)
         local defaultSize = options.Size or Vector2.new(760, 500)
         local isMobile = Services.IsMobile()
 
-        -- Root ScreenGui
+        
         local screenGui = Services.Create("ScreenGui", {
             Name = Services.RandomName("AkyrisUI_"),
             IgnoreGuiInset = true,
@@ -7848,14 +7848,14 @@ __AkyrisModules["Akyris"] = function(require)
         local flagChanged = Services.Signal.new()
         maid:Give(flagChanged)
 
-        -- Optional animated splash loader before window appears
+        
         if type(options.Loader) == "table" and options.Loader.Enabled ~= false then
             Loader.Show(screenGui, themeMgr, options.Loader)
         elseif options.Loader == true then
             Loader.Show(screenGui, themeMgr, { Title = titleText, Subtitle = subtitleText })
         end
 
-        -- Optional Key System Gate
+        
         if type(options.KeySystem) == "table" and options.KeySystem.Enabled ~= false then
             local ok = KeySystem.Prompt(screenGui, themeMgr, options.KeySystem, notifyMgr)
             if not ok then
@@ -7864,7 +7864,7 @@ __AkyrisModules["Akyris"] = function(require)
             end
         end
 
-        -- Optional Screen Blur Effect
+        
         local blurEffect = nil
         if useBlur and Lighting then
             local ok, blur = pcall(function()
@@ -7881,7 +7881,7 @@ __AkyrisModules["Akyris"] = function(require)
             end
         end
 
-        -- Error handler isolated to toast notifications
+        
         local function onCallbackError(err)
             if options.ShowErrors ~= false then
                 notifyMgr:Push({
@@ -7917,14 +7917,14 @@ __AkyrisModules["Akyris"] = function(require)
         }
         maid:Give(Window.OnDestroy)
 
-        -- Responsive viewport scaling
+        
         local vp = Services.GetViewportSize()
         local targetW = math.min(defaultSize.X, math.max(520, vp.X - 48))
         local targetH = math.min(defaultSize.Y, math.max(360, vp.Y - 64))
         local autoScale = isMobile and math.clamp(math.min(vp.X / 840, vp.Y / 560), 0.72, 1.0) or 1.0
         local userScale = tonumber(options.Scale) or autoScale
 
-        -- Outer Shadow & Window Shell
+        
         local shell = Services.Create("Frame", {
             Name = "AkyrisWindow",
             AnchorPoint = Vector2.new(0.5, 0.5),
@@ -7940,7 +7940,7 @@ __AkyrisModules["Akyris"] = function(require)
             Parent = shell,
         })
 
-        -- Ambient outer glow frame (subtle halo)
+        
         local ambientShadow = Services.Create("Frame", {
             Name = "AmbientGlow",
             AnchorPoint = Vector2.new(0.5, 0.5),
@@ -7970,7 +7970,7 @@ __AkyrisModules["Akyris"] = function(require)
             Services.Corner(18),
         })
 
-        -- Main Glass Container
+        
         local main = Services.Create("Frame", {
             Name = "MainFrame",
             Size = UDim2.fromScale(1, 1),
@@ -7990,7 +7990,7 @@ __AkyrisModules["Akyris"] = function(require)
         mainStroke.Parent = main
         themeMgr:Bind(mainStroke, "Color", "Border")
 
-        -- Gradient accent top edge bar
+        
         local topSheen = Services.Create("Frame", {
             Name = "TopSheen",
             Size = UDim2.new(1, 0, 0, 2),
@@ -8017,7 +8017,7 @@ __AkyrisModules["Akyris"] = function(require)
             end
         end)
 
-        -- Living ambient glass orbs inside background
+        
         local orbLayer = Services.Create("Frame", {
             Name = "AmbientOrbs",
             Size = UDim2.fromScale(1, 1),
@@ -8073,9 +8073,9 @@ __AkyrisModules["Akyris"] = function(require)
             end)
         end
 
-        ----------------------------------------------------------------------------
-        -- TOPBAR
-        ----------------------------------------------------------------------------
+        
+        
+        
         local topbarH = 50
         local topbar = Services.Create("Frame", {
             Name = "Topbar",
@@ -8100,7 +8100,7 @@ __AkyrisModules["Akyris"] = function(require)
         })
         themeMgr:Bind(topbarSep, "BackgroundColor3", "Border")
 
-        -- Brand block (left)
+        
         local brand = Services.Create("Frame", {
             BackgroundTransparency = 1,
             Position = UDim2.fromOffset(14, 0),
@@ -8180,7 +8180,7 @@ __AkyrisModules["Akyris"] = function(require)
             themeMgr:Bind(subPill, "TextColor3", "Accent")
         end
 
-        -- Topbar Right Controls
+        
         local controls = Services.Create("Frame", {
             BackgroundTransparency = 1,
             AnchorPoint = Vector2.new(1, 0.5),
@@ -8192,7 +8192,7 @@ __AkyrisModules["Akyris"] = function(require)
             Services.ListLayout(8, Enum.FillDirection.Horizontal, Enum.HorizontalAlignment.Right, Enum.VerticalAlignment.Center),
         })
 
-        -- Command Palette Trigger Pill
+        
         local cmdTrigger = Services.Create("TextButton", {
             BackgroundColor3 = themeMgr.Current.Surface,
             BackgroundTransparency = 0.15,
@@ -8247,7 +8247,7 @@ __AkyrisModules["Akyris"] = function(require)
         themeMgr:Bind(kbdHint, "BackgroundColor3", "Input")
         themeMgr:Bind(kbdHint, "TextColor3", "TextMuted")
 
-        -- Minimize Button
+        
         local minBtn = Services.Create("TextButton", {
             BackgroundColor3 = themeMgr.Current.Surface,
             BackgroundTransparency = 0.25,
@@ -8267,7 +8267,7 @@ __AkyrisModules["Akyris"] = function(require)
             themeMgr:Bind(b, "BackgroundColor3", "TextMuted")
         end
 
-        -- Close Button
+        
         local closeBtn = Services.Create("TextButton", {
             BackgroundColor3 = themeMgr.Current.Surface,
             BackgroundTransparency = 0.25,
@@ -8299,9 +8299,9 @@ __AkyrisModules["Akyris"] = function(require)
             end
         end)
 
-        ----------------------------------------------------------------------------
-        -- SIDEBAR + ACTIVE SLIDING PILL
-        ----------------------------------------------------------------------------
+        
+        
+        
         local sidebarW = 190
         local sidebar = Services.Create("Frame", {
             Name = "Sidebar",
@@ -8327,7 +8327,7 @@ __AkyrisModules["Akyris"] = function(require)
         })
         themeMgr:Bind(sidebarSep, "BackgroundColor3", "Border")
 
-        -- Brand header docked above the tab list: hub logo + name
+        
         local brandHeader = Services.Create("Frame", {
             Name = "BrandHeader",
             BackgroundTransparency = 1,
@@ -8394,7 +8394,7 @@ __AkyrisModules["Akyris"] = function(require)
         })
         themeMgr:Bind(sideBrandSub, "TextColor3", "TextMuted")
 
-        -- Collapsible sidebar rail toggle button
+        
         local sidebarCollapsed = false
         local categories = {}
         local railBtn = Services.Create("TextButton", {
@@ -8420,7 +8420,7 @@ __AkyrisModules["Akyris"] = function(require)
             return sidebarCollapsed and "Expand sidebar" or "Collapse sidebar"
         end)
 
-        -- Tab list area
+        
         local tabScroll = Services.Create("ScrollingFrame", {
             Name = "TabList",
             BackgroundTransparency = 1,
@@ -8439,7 +8439,7 @@ __AkyrisModules["Akyris"] = function(require)
         })
         themeMgr:Bind(tabScroll, "ScrollBarImageColor3", "Accent")
 
-        -- Floating spring-driven sliding active indicator bar
+        
         local activeBar = Services.Create("Frame", {
             Name = "ActiveTabBar",
             Position = UDim2.fromOffset(4, 18),
@@ -8468,7 +8468,7 @@ __AkyrisModules["Akyris"] = function(require)
         end)
         maid:Give(activeBarSpring)
 
-        -- Bottom player profile card
+        
         local lp = Services.GetLocalPlayer()
         local profileCard = Services.Create("Frame", {
             Name = "ProfileCard",
@@ -8500,7 +8500,7 @@ __AkyrisModules["Akyris"] = function(require)
         })
         Services.Stroke(themeMgr.Current.Accent, 1, 0.55).Parent = avatar
 
-        -- Online pulse dot
+        
         Services.Create("Frame", {
             AnchorPoint = Vector2.new(1, 1),
             Position = UDim2.new(1, 1, 1, 1),
@@ -8554,9 +8554,9 @@ __AkyrisModules["Akyris"] = function(require)
         })
         themeMgr:Bind(pHandle, "TextColor3", "TextDim")
 
-        ----------------------------------------------------------------------------
-        -- MAIN CONTENT HOST
-        ----------------------------------------------------------------------------
+        
+        
+        
         local contentHost = Services.Create("Frame", {
             Name = "ContentHost",
             Position = UDim2.fromOffset(sidebarW, topbarH),
@@ -8593,7 +8593,7 @@ __AkyrisModules["Akyris"] = function(require)
             profileCard.Size = sidebarCollapsed and UDim2.new(1, -12, 0, 48) or UDim2.new(1, -20, 0, 48)
             profileCard.Position = sidebarCollapsed and UDim2.new(0, 6, 1, -10) or UDim2.new(0, 10, 1, -10)
 
-            -- Rail mode: keep the logo, drop the wordmark, tuck the toggle under it
+            
             sideBrandText.Visible = not sidebarCollapsed
             brandHeader.Position = UDim2.fromOffset(0, sidebarCollapsed and 0 or 6)
             brandHeader.Size = sidebarCollapsed and UDim2.new(1, 0, 0, 34) or UDim2.new(1, -34, 0, 42)
@@ -8612,7 +8612,7 @@ __AkyrisModules["Akyris"] = function(require)
             applySidebarCollapsed(not sidebarCollapsed)
         end)
 
-        -- Subtle resize corner grip
+        
         local resizeGrip = Services.Create("TextButton", {
             Name = "ResizeGrip",
             AnchorPoint = Vector2.new(1, 1),
@@ -8653,9 +8653,9 @@ __AkyrisModules["Akyris"] = function(require)
             MaxSize = Vector2.new(1160, 780),
         }, maid)
 
-        ----------------------------------------------------------------------------
-        -- FLOATING MINIMIZED PILL (Desktop & Mobile friendly)
-        ----------------------------------------------------------------------------
+        
+        
+        
         local miniPill = Services.Create("TextButton", {
             Name = "AkyrisMiniPill",
             AnchorPoint = Vector2.new(0, 0),
@@ -8722,9 +8722,9 @@ __AkyrisModules["Akyris"] = function(require)
             end
         end)
 
-        ----------------------------------------------------------------------------
-        -- LIVE WATERMARK BAR
-        ----------------------------------------------------------------------------
+        
+        
+        
         local watermarkVisible = options.Watermark == true
         local watermark = Services.Create("Frame", {
             Name = "AkyrisWatermark",
@@ -8773,7 +8773,7 @@ __AkyrisModules["Akyris"] = function(require)
 
         DragResize.MakeDraggable(watermark, watermark, { Clamp = true, Smooth = true }, maid)
 
-        -- Lightweight FPS / Ping / Clock updater
+        
         local frames = 0
         local fpsAcc = 0
         local currentFps = 60
@@ -8806,9 +8806,9 @@ __AkyrisModules["Akyris"] = function(require)
             end)
         end
 
-        ----------------------------------------------------------------------------
-        -- COMMAND PALETTE (Ctrl+K Spotlight Search)
-        ----------------------------------------------------------------------------
+        
+        
+        
         local paletteOpen = false
         local paletteOverlay = Services.Create("Frame", {
             Name = "CommandPalette",
@@ -8914,7 +8914,7 @@ __AkyrisModules["Akyris"] = function(require)
             Services.ListLayout(4, Enum.FillDirection.Vertical),
         })
 
-        local selectTab -- forward declared
+        local selectTab 
 
         local function closePalette()
             if not paletteOpen then
@@ -9024,7 +9024,7 @@ __AkyrisModules["Akyris"] = function(require)
                         end
                         if entry.Frame then
                             task.delay(0.14, function()
-                                -- Smoothly auto-scroll target tab page to bring element into view
+                                
                                 local page = entry.Tab and entry.Tab._page
                                 if page and entry.Frame.AbsolutePosition and page.AbsolutePosition then
                                     local targetY = math.max(0, page.CanvasPosition.Y + (entry.Frame.AbsolutePosition.Y - page.AbsolutePosition.Y) - 80)
@@ -9073,9 +9073,9 @@ __AkyrisModules["Akyris"] = function(require)
             end
         end)
 
-        ----------------------------------------------------------------------------
-        -- WINDOW VISIBILITY / MINIMIZE / BLUR
-        ----------------------------------------------------------------------------
+        
+        
+        
         local function setBlur(active)
             if blurEffect and blurEffect.Parent then
                 Animation.Tween(blurEffect, { Size = active and 10 or 0 }, 0.32, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
@@ -9116,7 +9116,7 @@ __AkyrisModules["Akyris"] = function(require)
             end)
         end
 
-        -- Close button: hide the hub outright, no shrink animation
+        
         function Window:Hide()
             minimized = true
             windowVisible = false
@@ -9170,7 +9170,7 @@ __AkyrisModules["Akyris"] = function(require)
             applySidebarCollapsed(collapsed == true)
         end
 
-        -- Responsive Mobile Bottom Tab Dock (auto-activates when viewport width < 700)
+        
         local mobileDock = Services.Create("Frame", {
             Name = "AkyrisMobileDock",
             AnchorPoint = Vector2.new(0.5, 1),
@@ -9349,7 +9349,7 @@ __AkyrisModules["Akyris"] = function(require)
         end
         closeBtn.MouseButton1Click:Connect(requestClose)
         closeBtn.Activated:Connect(requestClose)
-        -- Touch and gamepad taps do not always raise MouseButton1Click on every executor
+        
         closeBtn.InputBegan:Connect(function(input)
             if input.UserInputType == Enum.UserInputType.MouseButton1
                 or input.UserInputType == Enum.UserInputType.Touch then
@@ -9357,7 +9357,7 @@ __AkyrisModules["Akyris"] = function(require)
             end
         end)
 
-        -- Global keybind handler (Toggle UI + Ctrl+K Command Palette + Esc)
+        
         maid:Connect(UIS.InputBegan, function(input, gameProcessed)
             if input.KeyCode == Enum.KeyCode.Escape and paletteOpen then
                 closePalette()
@@ -9378,9 +9378,9 @@ __AkyrisModules["Akyris"] = function(require)
             end
         end)
 
-        ----------------------------------------------------------------------------
-        -- TABS & SECTIONS
-        ----------------------------------------------------------------------------
+        
+        
+        
         local navOrder = 0
         local function nextNavOrder()
             navOrder += 1
@@ -9433,7 +9433,7 @@ __AkyrisModules["Akyris"] = function(require)
                 end
             end
 
-            -- Glide the spring active indicator bar
+            
             activeBar.Visible = true
             task.defer(function()
                 if targetTab._button and targetTab._button.Parent then
@@ -9442,7 +9442,7 @@ __AkyrisModules["Akyris"] = function(require)
                 end
             end)
 
-            -- Cross-slide page transition
+            
             if prev then
                 prev._page.Visible = false
             end
@@ -9477,7 +9477,7 @@ __AkyrisModules["Akyris"] = function(require)
                 Services.Corner(9),
             })
 
-            -- Icon is optional: without one the label gets the full row
+            
             local hasIcon = tabOpts.Icon ~= nil and tabOpts.Icon ~= false and tabOpts.Icon ~= ""
             local iconHolder, tabIcon
             if hasIcon then
@@ -9527,7 +9527,7 @@ __AkyrisModules["Akyris"] = function(require)
             themeMgr:Bind(badge, "BackgroundColor3", "Accent")
             themeMgr:Bind(badge, "TextColor3", "Accent")
 
-            -- Tab Page Scroll
+            
             local page = Services.Create("ScrollingFrame", {
                 Name = "Page_" .. tabName,
                 BackgroundTransparency = 1,
@@ -9545,7 +9545,7 @@ __AkyrisModules["Akyris"] = function(require)
             })
             themeMgr:Bind(page, "ScrollBarImageColor3", "Accent")
 
-            -- Optional page header
+            
             local headerH = 0
             if tabOpts.Title or tabOpts.Description then
                 headerH = tabOpts.Description and 48 or 30
@@ -9851,7 +9851,7 @@ __AkyrisModules["Akyris"] = function(require)
                 return Section
             end
 
-            -- Full Sub-Tabs inside a Tab (swaps entire dual-column section views smoothly)
+            
             function Tab:AddSubTabs(subOpts)
                 subOpts = subOpts or {}
                 local names = subOpts.Tabs or subOpts.Options or { "General", "Advanced" }
@@ -9980,7 +9980,7 @@ __AkyrisModules["Akyris"] = function(require)
                 return subAPIs
             end
 
-            -- Direct Tab:AddX shortcuts delegate to a default section seamlessly
+            
             local function ensureDefaultSection()
                 if not Tab._defaultSection then
                     Tab._defaultSection = Tab:AddSection({ Name = tabOpts.DefaultSectionName or tabName, Side = "Left" })
@@ -10003,7 +10003,7 @@ __AkyrisModules["Akyris"] = function(require)
             function Tab:AddStatCard(o) return ensureDefaultSection():AddStatCard(o) end
             function Tab:AddSegmented(o) return ensureDefaultSection():AddSegmented(o) end
 
-            -- Sync icon button into Mobile Bottom Dock
+            
             local dockBtn = Services.Create("TextButton", {
                 BackgroundColor3 = themeMgr.Current.Accent,
                 BackgroundTransparency = 1,
@@ -10038,10 +10038,10 @@ __AkyrisModules["Akyris"] = function(require)
             return Tab
         end
 
-        ----------------------------------------------------------------------------
-        -- BUILT-IN ONE-LINE DASHBOARD & SETTINGS TABS
-        ----------------------------------------------------------------------------
-        -- Always-on landing tab with the live stats panel
+        
+        
+        
+        
         function Window:AddDashboardTab(tabOpts)
             tabOpts = tabOpts or {}
             if self._dashboardTab and not tabOpts.Force then
@@ -10057,7 +10057,7 @@ __AkyrisModules["Akyris"] = function(require)
             })
             self._dashboardTab = dashTab
 
-            -- Brand hero: the hub logo greets the user on the landing tab
+            
             if tabOpts.Hero ~= false then
                 local heroSec = dashTab:AddSection({ Name = "Brand", Side = "Left", Header = false })
                 heroSec:AddHero({
@@ -10113,7 +10113,7 @@ __AkyrisModules["Akyris"] = function(require)
             return dashTab
         end
 
-        -- Switches to a tab by name (or index) and returns it, or nil when not found
+        
         function Window:SelectTab(nameOrIndex)
             if type(nameOrIndex) == "number" then
                 local byIndex = tabs[nameOrIndex]
@@ -10397,11 +10397,11 @@ __AkyrisModules["Akyris"] = function(require)
             return sTab
         end
 
-        ----------------------------------------------------------------------------
-        -- BUILT-IN ONE-LINE CHANGELOG / UPDATE LOG TAB
-        ----------------------------------------------------------------------------
+        
+        
+        
         function Window:AddChangelogTab(entries, tabName)
-            --[[ Changelog tab; the created tab is remembered for SelectTab lookups ]]
+            
             entries = entries or {
                 {
                     Date = "Internal Release",
@@ -10476,7 +10476,7 @@ __AkyrisModules["Akyris"] = function(require)
             end
         end
 
-        -- Register active singleton (pcall: _G can be readonly in some executors)
+        
         if singleton then
             local store = getGlobalStore()
             pcall(function()
@@ -10484,12 +10484,12 @@ __AkyrisModules["Akyris"] = function(require)
             end)
         end
 
-        -- Smooth entrance animation!
+        
         windowScale.Scale = userScale * 0.89
         Animation.Tween(windowScale, { Scale = userScale }, 0.36, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
         setBlur(true)
 
-        -- Expose drag controller helper
+        
         Window.SetPosition = function(_, pos, instant)
             dragCtrl.SetPosition(pos, instant)
         end
@@ -10541,21 +10541,21 @@ return __AkyrisRequire("Akyris")
 
 end)()
 
---[[
-    AKYRIS HUB UI - DEMO + EXPORT
 
-    One file, two ways to use it:
 
-      1) See the UI right away (demo included):
-         loadstring(game:HttpGet("<url>"))()
 
-      2) As a library, in this script or any later one:
-         local Akyris = loadstring(game:HttpGet("<url>"))()
-         local Window = Akyris:CreateWindow({ Name = "My Hub" })
 
-    Skip the demo with:  getgenv().AkyrisDemo = false
-    The library is exported to getgenv().Akyris and _G.Akyris.
-]]
+
+
+
+
+
+
+
+
+
+
+
 
 local demoEnabled = true
 if typeof(getgenv) == "function" then
@@ -10584,7 +10584,7 @@ if demoEnabled then
         KeybindHUD = true,
     })
 
-    -- The dashboard is created automatically and is the only tab
+    
     DemoWindow:AddDashboardTab()
 
     DemoWindow:Notify({

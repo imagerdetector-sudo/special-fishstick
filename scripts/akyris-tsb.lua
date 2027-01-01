@@ -82,8 +82,8 @@ local AKYRIS_SOURCES = {
 }
 local CACHE_FILE = "akyris_ui_v2.lua"
 local AKYRIS_DEFAULT_LOGO = "rbxassetid://116079773028364"
--- Only a library build carrying the current brand logo counts as valid; anything an
--- older script left behind is treated as stale and re-downloaded.
+
+
 local function isCurrentAkyris(lib)
     return type(lib) == "table"
         and type(lib.CreateWindow) == "function"
@@ -2630,7 +2630,7 @@ if Update.apply(false) then
 end
 local Akyris, akyrisSource, akyrisReason = loadAkyris()
 
--- Warm the logo before any window exists so the splash paints it on the first frame
+
 if Akyris.Icons and type(Akyris.Icons.BuildLocalAsset) == "function" then
     pcall(Akyris.Icons.BuildLocalAsset)
 end

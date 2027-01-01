@@ -1,8 +1,8 @@
---[[
-    Akyris - Football Fusion 3 (FF3)
-    UI: Akyris UI (Obsidian Glass) + Tab Icons
-    Tabs: Catching, Player, Automatic, Settings
-]]
+
+
+
+
+
 
 local VERSION = "1.7.1"
 local CFG_FILE = "akyris_ff3_v17.json"
@@ -37,14 +37,14 @@ if G.AkyrisFF3 and G.AkyrisFF3.Unload then
 end
 
 local TAB_ICONS = {
-	Catching  = "rbxassetid://10734962068", -- hand
-	Player    = "rbxassetid://10747373176", -- user
-	Automatic = "rbxassetid://10734982144", -- zap
-	Settings  = "rbxassetid://10734950309", -- settings
+	Catching  = "rbxassetid://10734962068", 
+	Player    = "rbxassetid://10747373176", 
+	Automatic = "rbxassetid://10734982144", 
+	Settings  = "rbxassetid://10734950309", 
 }
 
 local cfg = {
-	-- Catching
+	
 	autocatchon = false,
 	catchdistance = 10,
 	magson = false,
@@ -60,7 +60,7 @@ local cfg = {
 	ballpathOn = false,
 	ballpathColor = Color3.fromRGB(128, 0, 128),
 
-	-- Player
+	
 	aeEnabled = false,
 	aeMode = "Ball Lead",
 	aeStrength = 0.65,
@@ -76,7 +76,7 @@ local cfg = {
 	cons1AutoRespawnFix = true,
 	cons1FpsBoost = false,
 
-	-- Automatic
+	
 	autoBlock = false,
 	blockDistance = 14,
 	autoRush = false,
@@ -159,9 +159,9 @@ local function notifyAkyris(title, content, duration)
 	end)
 end
 
--- =====================
---     WORLD QUERIES
--- =====================
+
+
+
 
 local function findclosestball()
 	local hrp = Player.Character and Player.Character:FindFirstChild("HumanoidRootPart")
@@ -227,9 +227,9 @@ local function findCarrier(maxDist)
 	return best, bestDist
 end
 
--- =====================
---   CATCHING & HITBOXES
--- =====================
+
+
+
 
 local function removeHitboxes()
 	for oid, data in pairs(S.hitboxes) do
@@ -414,9 +414,9 @@ local function TriggerTouchEvent()
 	end)
 end
 
--- =====================
---   PLAYER (AE + MOVE)
--- =====================
+
+
+
 
 local function clearNoJumpCooldown(char)
 	local conn = char and S.njcconnections[char]
@@ -446,7 +446,7 @@ local function whenmoving(char)
 	table.insert(S.conns, hum.StateChanged:Connect(function(_, newState)
 		if not alive() or not cfg.jumpoweron then return end
 		if newState == Enum.HumanoidStateType.Jumping then
-			-- Like JP: only award extra height if AE angled properly toward the ball
+			
 			if cfg.aeEnabled and not S.aeAngleReady then
 				S.aeBoostedThisJump = false
 				return
@@ -542,9 +542,9 @@ local function setFpsBoost(enabled)
 	end)
 end
 
--- =====================
---     AUTOMATIC MODS
--- =====================
+
+
+
 
 local function applyAutoBlock()
 	if not cfg.autoBlock then return end
@@ -578,13 +578,13 @@ local function applyAutoRush(dt)
 	end
 end
 
--- =====================
---       AKYRIS UI
--- =====================
 
--- Akyris library loader: always resolves the CURRENT build. A module left in the
--- global env by an older script is ignored, so the UI you get is never a stale copy.
--- Carga la libreria desde el repo. Si quedo un modulo viejo en memoria, lo baja de nuevo.
+
+
+
+
+
+
 local AKYRIS_URL = "https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/Akryris-ui/akyris-ui.lua"
 local AKYRIS_LOGO = "rbxassetid://116079773028364"
 
@@ -609,7 +609,7 @@ end
 
 local Akyris = loadAkyrisUI()
 
--- Warm the logo before any window exists so the splash paints it on the first frame
+
 if Akyris.Icons and type(Akyris.Icons.BuildLocalAsset) == "function" then
     pcall(Akyris.Icons.BuildLocalAsset)
 end
@@ -626,7 +626,7 @@ win = Akyris:CreateWindow({
 })
 S.gui = win and win.ScreenGui
 
--- 1. Catching Tab
+
 local CatchTab = win:AddTab({ Name = "Catching", Icon = TAB_ICONS.Catching, Title = "Catching" })
 local MagsLeft = CatchTab:AddSection({ Name = "Magnetism", Side = "Left" })
 MagsLeft:AddToggle({ Name = "Mags", Default = cfg.magson, Flag = "Mags", Callback = function(v) setCfg("magson")(v) if not v then removeHitboxes() elseif cfg.showhitboxon then footballhitbox() end end })
@@ -649,7 +649,7 @@ CatchRight:AddToggle({ Name = "Arm Size", Default = cfg.armSizeOn, Flag = "ArmSi
 CatchRight:AddSlider({ Name = "Arm Scale", Min = 1, Max = 3, Increment = 0.1, Default = cfg.armSizeScale, Flag = "ArmScale", Callback = function(v) setCfg("armSizeScale")(v) syncArmSize(Player.Character) end })
 CatchRight:AddToggle({ Name = "Ball Path", Default = cfg.ballpathOn, Flag = "BallPath", Callback = function(v) setCfg("ballpathOn")(v) if v then enableBallPath() else clearBallPaths() end end })
 
--- 2. Player Tab
+
 local PlayerTab = win:AddTab({ Name = "Player", Icon = TAB_ICONS.Player, Title = "Player" })
 local AeSec = PlayerTab:AddSection({ Name = "Angle Enhancer (AE)", Side = "Left" })
 AeSec:AddToggle({ Name = "AE (Angle Enhancer)", Default = cfg.aeEnabled, Flag = "AE", Callback = setCfg("aeEnabled") })
@@ -669,7 +669,7 @@ MoveSec:AddToggle({ Name = "Anti Ragdoll", Default = cfg.cons1AntiRagdoll, Flag 
 MoveSec:AddToggle({ Name = "Respawn Re-Apply", Default = cfg.cons1AutoRespawnFix, Flag = "RespawnFix", Callback = setCfg("cons1AutoRespawnFix") })
 MoveSec:AddToggle({ Name = "FPS Boost", Default = cfg.cons1FpsBoost, Flag = "FpsBoost", Callback = function(v) setCfg("cons1FpsBoost")(v) setFpsBoost(v) end })
 
--- 3. Automatic Tab
+
 local AutoTab = win:AddTab({ Name = "Automatic", Icon = TAB_ICONS.Automatic, Title = "Automatic" })
 local AutoLeft = AutoTab:AddSection({ Name = "Actions", Side = "Left" })
 AutoLeft:AddToggle({ Name = "Auto Catch", Default = cfg.autocatchon, Flag = "AutoCatch", Callback = setCfg("autocatchon") })
@@ -688,15 +688,15 @@ AutoRight:AddSlider({ Name = "Click Tackle Range", Min = 1, Max = 15, Increment 
 AutoRight:AddToggle({ Name = "Hitbox Sync", Default = cfg.cons1HitboxSync, Flag = "HitboxSync", Callback = setCfg("cons1HitboxSync") })
 AutoRight:AddToggle({ Name = "Delete Out Of Bounds", Default = cfg.deleteOOBEnabled, Flag = "DelOOB", Callback = setCfg("deleteOOBEnabled") })
 
--- 4. Settings Tab
+
 local SetTab = win:AddTab({ Name = "Settings", Icon = TAB_ICONS.Settings, Title = "Settings" })
 local SetSec = SetTab:AddSection({ Name = "Lifecycle", Side = "Left" })
 SetSec:AddButton({ Name = "Save Config", Callback = saveCfg })
 SetSec:AddButton({ Name = "Unload Script", Callback = function() S.Unload() end })
 
--- =====================
---      MAIN LOOPS
--- =====================
+
+
+
 
 table.insert(S.conns, RunService.Heartbeat:Connect(function(dt)
 	if not alive() then return end
