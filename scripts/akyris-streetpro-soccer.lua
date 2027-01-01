@@ -1382,6 +1382,13 @@ local function setCfg(key)
 end
 
 local win = Akyris:CreateWindow({
+    Loader = {
+        Enabled = true,
+        Title = "Akyris Hub",
+        Subtitle = "loading modules",
+        Steps = { "Connecting...", "Building modules...", "Ready." },
+        StepDelay = 0.05,
+    },
 	Name = "Akyris Hub",
 	Subtitle = "Street Pro Soccer",
 	Logo = "rbxassetid://116079773028364",

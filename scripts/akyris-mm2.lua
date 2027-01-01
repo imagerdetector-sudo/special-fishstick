@@ -26,6 +26,16 @@ local Camera = Workspace.CurrentCamera
 local AKYRIS_URL = "https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/Akryris-ui/akyris-ui.lua"
 local AKYRIS_LOGO = "rbxassetid://116079773028364"
 
+local function getEnv()
+    if type(getgenv) == "function" then
+        local ok, env = pcall(getgenv)
+        if ok and type(env) == "table" then
+            return env
+        end
+    end
+    return _G
+end
+
 local function isCurrentAkyris(lib)
     return type(lib) == "table"
         and type(lib.CreateWindow) == "function"
@@ -53,6 +63,13 @@ if Akyris.Icons and type(Akyris.Icons.BuildLocalAsset) == "function" then
 end
 local BASE_WINDOW_SIZE = Vector2.new(840, 550)
 local Window = Akyris:CreateWindow({
+    Loader = {
+        Enabled = true,
+        Title = "Akyris Hub",
+        Subtitle = "loading modules",
+        Steps = { "Connecting...", "Building modules...", "Ready." },
+        StepDelay = 0.05,
+    },
     Name = "Akyris Hub",
     Subtitle = "MM2 Role Edition",
     Logo = "rbxassetid://116079773028364",
@@ -63,7 +80,16 @@ local Window = Akyris:CreateWindow({
     Blur = true,
     Size = BASE_WINDOW_SIZE,
 })
-if not Window then return end
+if not Window then
+    pcall(function()
+        game:GetService("StarterGui"):SetCore("SendNotification", {
+            Title = "Akyris Hub",
+            Text = "The window could not be created. Try again.",
+            Duration = 8,
+        })
+    end)
+    return
+end
 
 
 local State = {

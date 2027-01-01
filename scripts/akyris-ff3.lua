@@ -614,6 +614,13 @@ if Akyris.Icons and type(Akyris.Icons.BuildLocalAsset) == "function" then
     pcall(Akyris.Icons.BuildLocalAsset)
 end
 win = Akyris:CreateWindow({
+    Loader = {
+        Enabled = true,
+        Title = "Akyris Hub",
+        Subtitle = "loading modules",
+        Steps = { "Connecting...", "Building modules...", "Ready." },
+        StepDelay = 0.05,
+    },
 	Name = "Akyris Hub",
 	Subtitle = "Football Fusion 3",
 	Logo = "rbxassetid://116079773028364",
