@@ -1821,21 +1821,21 @@ __AkyrisModules["core/Themes"] = function(require)
         AccentHover = rgb(255, 90, 100),
         AccentDark = rgb(120, 10, 25),
 
-        Background = rgb(12, 6, 8),
-        Sidebar = rgb(18, 8, 11),
-        Topbar = rgb(20, 9, 12),
-        Surface = rgb(26, 12, 16),
-        SurfaceElevated = rgb(34, 16, 21),
-        SurfaceHover = rgb(46, 22, 29),
-        Input = rgb(18, 8, 11),
+        Background = rgb(30, 7, 12),
+        Sidebar = rgb(42, 10, 16),
+        Topbar = rgb(48, 12, 19),
+        Surface = rgb(56, 14, 22),
+        SurfaceElevated = rgb(70, 18, 28),
+        SurfaceHover = rgb(90, 24, 36),
+        Input = rgb(40, 9, 15),
 
-        Border = rgb(255, 120, 130),
-        BorderTransparency = 0.90,
-        BorderStrongTransparency = 0.76,
+        Border = rgb(255, 80, 95),
+        BorderTransparency = 0.80,
+        BorderStrongTransparency = 0.62,
 
-        Text = rgb(255, 244, 246),
-        TextMuted = rgb(196, 150, 158),
-        TextDim = rgb(140, 100, 108),
+        Text = rgb(255, 240, 242),
+        TextMuted = rgb(216, 158, 166),
+        TextDim = rgb(168, 110, 118),
 
         Success = rgb(52, 211, 153),
         Warning = rgb(251, 191, 36),
@@ -7721,7 +7721,7 @@ __AkyrisModules["Akyris"] = function(require)
         ColorPresets = Themes.ColorPresets,
         ColorOrder = Themes.ColorOrder,
         Name = "Akyris Hub UI",
-        Version = "2.2",
+        Version = "2.3",
         DefaultTheme = "Red",
         DefaultColorPreset = "Red Gradient",
         DefaultLogo = Icons.DefaultLogo,
@@ -9538,11 +9538,14 @@ __AkyrisModules["Akyris"] = function(require)
                 Name = "Page_" .. tabName,
                 BackgroundTransparency = 1,
                 Size = UDim2.fromScale(1, 1),
-                ScrollBarThickness = 3,
+                ScrollBarThickness = 6,
                 ScrollBarImageColor3 = themeMgr.Current.Accent,
+                ScrollBarImageTransparency = 0.15,
+                ScrollingDirection = Enum.ScrollingDirection.Y,
+                ElasticBehavior = Enum.ElasticBehavior.WhenScrollable,
                 BorderSizePixel = 0,
                 CanvasSize = UDim2.fromOffset(0, 0),
-                AutomaticCanvasSize = Enum.AutomaticSize.Y,
+                AutomaticCanvasSize = Enum.AutomaticSize.None,
                 Visible = false,
                 ZIndex = 13,
                 Parent = contentHost,
@@ -9626,6 +9629,18 @@ __AkyrisModules["Akyris"] = function(require)
                     Services.ListLayout(12, Enum.FillDirection.Vertical),
                 })
             end
+
+            local function syncCanvas()
+                local needed = headerH + colsWrap.AbsoluteSize.Y + 28
+                page.CanvasSize = UDim2.fromOffset(0, math.max(needed, page.AbsoluteSize.Y + 1))
+            end
+            maid:Give(colsWrap:GetPropertyChangedSignal("AbsoluteSize"):Connect(syncCanvas))
+            maid:Give(leftCol:GetPropertyChangedSignal("AbsoluteSize"):Connect(syncCanvas))
+            if rightCol then
+                maid:Give(rightCol:GetPropertyChangedSignal("AbsoluteSize"):Connect(syncCanvas))
+            end
+            maid:Give(page:GetPropertyChangedSignal("AbsoluteSize"):Connect(syncCanvas))
+            task.defer(syncCanvas)
 
             local Tab = {
                 Name = tabName,

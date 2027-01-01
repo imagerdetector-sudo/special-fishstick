@@ -40,7 +40,7 @@ local function isCurrentAkyris(lib)
     return type(lib) == "table"
         and type(lib.CreateWindow) == "function"
         and lib.DefaultLogo == AKYRIS_LOGO
-        and lib.Version == "2.2"
+        and lib.Version == "2.3"
 end
 
 local function loadAkyrisUI()
@@ -73,13 +73,6 @@ local Window = Akyris:CreateWindow({
     Blur = true,
     AmbientGlow = true,
     Size = Vector2.new(840, 550),
-    Loader = {
-        Enabled = true,
-        Title = "Akyris Hub",
-        Subtitle = "loading modules",
-        Steps = { "Connecting...", "Building modules...", "Ready." },
-        StepDelay = 0.05,
-    },
 })
 if not Window then
     pcall(function()

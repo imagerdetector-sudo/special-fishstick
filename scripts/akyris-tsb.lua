@@ -88,7 +88,7 @@ local function isCurrentAkyris(lib)
     return type(lib) == "table"
         and type(lib.CreateWindow) == "function"
         and lib.DefaultLogo == AKYRIS_DEFAULT_LOGO
-        and lib.Version == "2.2"
+        and lib.Version == "2.3"
 end
 local function readCache()
     if type(isfile) ~= "function" or type(readfile) ~= "function" then
@@ -2689,13 +2689,6 @@ local Window = Akyris:CreateWindow({
     AmbientGlow = true,
     Size = Vector2.new(840, 550),
     ConfigFolder = "AkyrisTSBHub",
-    Loader = {
-        Enabled = true,
-        Title = "Akyris Hub",
-        Subtitle = "loading modules",
-        Steps = { "UI library: " .. tostring(akyrisSource), "Building modules...", "Ready." },
-        StepDelay = 0.05,
-    },
 })
 if not Window then
     reportLoadFailure("CreateWindow devolvio nil (bundle incompatible)")
