@@ -1,26 +1,36 @@
-AKYRIS HUB - PACK (2027-01-01 18:58)
-==============================
+AKYRIS HUB - PACK v2.0 (2027-01-01 19:13)
+=====================================
 
-ARREGLOS DE ESTA VERSION
-------------------------
-1. akyris-mm2.lua usaba getEnv() pero nunca lo definia. El script moria en la
-   primera linea con "attempt to call a nil value (getEnv)" y no se veia nada.
-   Ahora getEnv esta definido.
-2. mm2, soccer y ff3 no tenian pantalla de carga (solo TSB la configuraba).
-   Ahora los 4 muestran el splash, con StepDelay 0.05.
-3. Si la ventana no se puede crear, ahora sale una notificacion en vez de
-   morir en silencio.
+QUE SE ARREGLO
+--------------
+1. Logo del splash: ahora se precarga con ContentProvider:PreloadAsync apenas
+   se guarda el PNG local, asi aparece en el primer frame y no a los 2 segundos.
+2. Tema rojo garantizado: la ventana ahora fuerza el preset "Red Gradient"
+   siempre. Antes, si la libreria venia cacheada de una ejecucion anterior,
+   se quedaba con el morado por defecto.
+3. Libreria con Version = "2.0". Los 4 scripts ahora exigen esa version, asi
+   que cualquier copia vieja guardada en getgenv se descarta y se baja la
+   nueva. Ese era el motivo de "es morado y no tiene el logo": estabas viendo
+   una libreria vieja cacheada de antes.
+4. Splash en los 4 juegos (antes solo TSB lo tenia).
+5. getEnv definido en mm2 (el script moria en la primera linea).
+6. Boton X cierra ventana + mini logo, minimizar deja el mini logo.
 
 CONTENIDO
 ---------
-Akryris-ui/akyris-ui.lua
+Akryris-ui/akyris-ui.lua          <- CAMBIO
 Akryris-ui/logo-akiris.png
-scripts/akyris-mm2.lua
-scripts/akyris-streetpro-soccer.lua
-scripts/akyris-ff3.lua
-scripts/akyris-tsb.lua
+scripts/akyris-mm2.lua            <- CAMBIO
+scripts/akyris-streetpro-soccer.lua <- CAMBIO
+scripts/akyris-ff3.lua            <- CAMBIO
+scripts/akyris-tsb.lua            <- CAMBIO
 loader.lua
+
+SUBI LOS 5 ARCHIVOS MARCADOS.
 
 LINEA
 -----
 loadstring(game:HttpGet("https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/loader.lua"))()
+
+OJO: despues de subirlos, cerra y volve a entrar al juego (o reinicia el
+executor) para que no quede la libreria vieja en memoria.

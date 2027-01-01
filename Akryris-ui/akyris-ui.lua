@@ -1156,6 +1156,11 @@ __AkyrisModules["core/Icons"] = function(require)
         local ok, asset = pcall(getcustomasset, fileName)
         if ok and type(asset) == "string" then
             Icons._LocalAsset = asset
+            pcall(function()
+                local probe = Services.Create("ImageLabel", { Image = asset })
+                game:GetService("ContentProvider"):PreloadAsync({ probe })
+                probe:Destroy()
+            end)
             return asset
         end
         return nil
@@ -7716,6 +7721,7 @@ __AkyrisModules["Akyris"] = function(require)
         ColorPresets = Themes.ColorPresets,
         ColorOrder = Themes.ColorOrder,
         Name = "Akyris Hub UI",
+        Version = "2.0",
         DefaultTheme = "Red",
         DefaultColorPreset = "Red Gradient",
         DefaultLogo = Icons.DefaultLogo,
@@ -7808,8 +7814,8 @@ __AkyrisModules["Akyris"] = function(require)
 
         local maid = Services.Maid.new()
         local themeMgr = Themes.CreateManager(options.Theme or Akyris.DefaultTheme)
-        if not options.Theme and Akyris.DefaultColorPreset then
-            themeMgr:SetColorPreset(Akyris.DefaultColorPreset)
+        if options.ColorPreset ~= false then
+            themeMgr:SetColorPreset(options.ColorPreset or Akyris.DefaultColorPreset)
         end
         maid:Give(themeMgr)
 

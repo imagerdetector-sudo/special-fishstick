@@ -1353,6 +1353,7 @@ local function isCurrentAkyris(lib)
     return type(lib) == "table"
         and type(lib.CreateWindow) == "function"
         and lib.DefaultLogo == AKYRIS_LOGO
+        and lib.Version == "2.0"
 end
 
 local function loadAkyrisUI()
