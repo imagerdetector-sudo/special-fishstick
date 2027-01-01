@@ -1438,6 +1438,10 @@ __AkyrisModules["core/Icons"] = function(require)
             undo = "undo", upload = "upload", user = "user", users = "users",
             wand = "wand-2", warn = "alert-triangle", warning = "alert-triangle", wifi = "wifi",
             workflow = "workflow", x = "x", zap = "zap",
+            coins = "circle", coin = "circle", money = "circle", cash = "circle",
+            bar_chart = "activity", barchart = "activity", chart = "activity",
+            stats = "activity", graph = "activity", analytics = "activity",
+            footprints = "move", footstep = "move", steps = "move", walk = "move",
     }
 
     
@@ -1496,6 +1500,23 @@ __AkyrisModules["core/Icons"] = function(require)
             return holder
         elseif key == "bars" or key == "menu" or key == "hamburger" or key == "dashboard" then
             return Icons.BuildBars(parent, color, size)
+        end
+
+        local generic = Icons.Atlas["circle"]
+        if generic then
+            return Services.Create("ImageLabel", {
+                Name = "Icon",
+                BackgroundTransparency = 1,
+                Size = UDim2.fromOffset(size, size),
+                AnchorPoint = Vector2.new(0.5, 0.5),
+                Position = UDim2.fromScale(0.5, 0.5),
+                Image = "rbxassetid://" .. tostring(generic[1]),
+                ImageRectOffset = Vector2.new(generic[2], generic[3]),
+                ImageRectSize = Vector2.new(48, 48),
+                ImageColor3 = color or Color3.fromRGB(255, 255, 255),
+                ZIndex = zIndex or 2,
+                Parent = parent,
+            })
         end
 
         local glyph = Icons.Glyphs[key] or str
@@ -7721,7 +7742,7 @@ __AkyrisModules["Akyris"] = function(require)
         ColorPresets = Themes.ColorPresets,
         ColorOrder = Themes.ColorOrder,
         Name = "Akyris Hub UI",
-        Version = "2.3",
+        Version = "2.4",
         DefaultTheme = "Red",
         DefaultColorPreset = "Red Gradient",
         DefaultLogo = Icons.DefaultLogo,
@@ -10577,44 +10598,6 @@ end)()
 
 
 
-
-local demoEnabled = true
-if typeof(getgenv) == "function" then
-    local ok, flag = pcall(function()
-        return getgenv().AkyrisDemo
-    end)
-    if ok and flag == false then
-        demoEnabled = false
-    end
-end
-
-if demoEnabled then
-    pcall(function()
-        Akyris:ShowLoader({
-            Title = "Akyris Hub",
-            Logo = Akyris.DefaultLogo,
-            Steps = { "Booting core...", "Loading interface...", "Ready." },
-            StepDelay = 0.4,
-        })
-    end)
-
-    local DemoWindow = Akyris:CreateWindow({
-        Name = "Akyris Hub",
-        Logo = Akyris.DefaultLogo,
-        ToggleKey = Enum.KeyCode.RightShift,
-        KeybindHUD = true,
-    })
-
-    
-    DemoWindow:AddDashboardTab()
-
-    DemoWindow:Notify({
-        Title = "Akyris Hub",
-        Content = "Ready. RightShift to hide.",
-        Type = "success",
-        Duration = 4,
-    })
-end
 
 if typeof(getgenv) == "function" then
     pcall(function()

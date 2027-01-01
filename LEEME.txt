@@ -1,20 +1,19 @@
-AKYRIS HUB - PACK v2.3 (2027-01-01 19:44)
+AKYRIS HUB - PACK v2.4 (2027-01-01 20:28)
 =====================================
 
-1. SIN PANTALLA DE CARGA
-   Saque el bloque Loader de los 4 scripts. La ventana abre al instante.
+1. LA PANTALLA DE CARGA YA NO EXISTE (de verdad)
+   No venia de los scripts: venia del bloque DEMO al final de la libreria
+   (demoEnabled = true). Cada vez que se cargaba la libreria mostraba un splash
+   con StepDelay 0.4 (esos 2 segundos) y ademas creaba una ventana de demo.
+   Bloque borrado.
 
-2. SCROLLER ARREGLADO
-   El canvas de cada pestana se calcula a mano y se actualiza cuando cambia
-   el contenido. Antes usaba AutomaticCanvasSize, que no se sincronizaba con
-   las columnas y dejaba el scroll corto. La barra paso de 3 px a 6 px.
+2. ICONOS FEO$
+   coins, bar-chart, warning, error, trash, refresh, load y footprints no
+   existian en el set de iconos, y la libreria dibujaba el TEXTO del nombre
+   como si fuera el icono. Ahora estan mapeados a iconos reales, y si falta
+   alguno dibuja un circulo en vez de texto.
 
-3. ROJO DE VERDAD
-   La paleta Red era casi negra (fondo 12,6,8). Ahora:
-   fondo 30,7,12 | sidebar 42,10,16 | topbar 48,12,19 | superficie 56,14,22
-   | elevada 70,18,28 | hover 90,24,36 | borde 255,80,95 | acento 255,45,60.
-
-4. Version 2.3: los scripts exigen 2.3, una libreria vieja no arranca.
+3. Version 2.4: los scripts exigen 2.4.
 
 ARCHIVOS A SUBIR (5)
 --------------------
@@ -23,7 +22,3 @@ scripts/akyris-mm2.lua
 scripts/akyris-streetpro-soccer.lua
 scripts/akyris-ff3.lua
 scripts/akyris-tsb.lua
-
-LINEA
------
-loadstring(game:HttpGet("https://raw.githubusercontent.com/imagerdetector-sudo/special-fishstick/refs/heads/main/loader.lua"))()
