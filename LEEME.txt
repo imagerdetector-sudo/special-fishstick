@@ -1,19 +1,25 @@
-AKYRIS HUB - PACK v2.4 (2027-01-01 20:28)
-=====================================
+AKYRIS HUB - PACK v2.5
+=========================
 
-1. LA PANTALLA DE CARGA YA NO EXISTE (de verdad)
-   No venia de los scripts: venia del bloque DEMO al final de la libreria
-   (demoEnabled = true). Cada vez que se cargaba la libreria mostraba un splash
-   con StepDelay 0.4 (esos 2 segundos) y ademas creaba una ventana de demo.
-   Bloque borrado.
+EL MORADO ERA EL SCRIPT DE MM2
+------------------------------
+akyris-mm2.lua tenia:
+  State.UIColor = { 139, 92, 246 }                  (violeta)
+  local ICON_COLOR = Color3.fromRGB(167, 139, 250)  (violeta)
+  applyUISettings() -> Window.Theme:SetAccent(violeta)
+El script pisaba el acento rojo de la libreria al arrancar. Por eso el fondo
+salia rojo pero los toggles, el watermark y la pestana activa salian violetas.
 
-2. ICONOS FEO$
-   coins, bar-chart, warning, error, trash, refresh, load y footprints no
-   existian en el set de iconos, y la libreria dibujaba el TEXTO del nombre
-   como si fuera el icono. Ahora estan mapeados a iconos reales, y si falta
-   alguno dibuja un circulo en vez de texto.
+Ahora: UIColor rojo, ICON_COLOR rojo, sin SetAccent violeta, world tint rojo.
 
-3. Version 2.4: los scripts exigen 2.4.
+ICONOS
+------
+MM2 dibujaba sus propios iconos a mano (palitos y circulos violetas) con
+setVectorIcon(), borrando los de la libreria. Saque las 7 llamadas: usa los
+iconos reales.
+
+SUBTITULO: "MM2 Role Edition" -> "MM2 Script"
+TSB: su ACCENT tambien era violeta. Ahora rojo.
 
 ARCHIVOS A SUBIR (5)
 --------------------

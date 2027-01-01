@@ -88,7 +88,7 @@ local function isCurrentAkyris(lib)
     return type(lib) == "table"
         and type(lib.CreateWindow) == "function"
         and lib.DefaultLogo == AKYRIS_DEFAULT_LOGO
-        and lib.Version == "2.4"
+        and lib.Version == "2.5"
 end
 local function readCache()
     if type(isfile) ~= "function" or type(readfile) ~= "function" then
@@ -2717,7 +2717,7 @@ local function flag(name)
     declaredFlags[key] = true
     return key
 end
-local ACCENT = Color3.fromRGB(139, 92, 246)
+local ACCENT = Color3.fromRGB(255, 45, 60)
 local ICON_CELL = 256
 local ICON_SHEET = {
     ["layout-grid"] = { 16898674182, 514, 0 },
@@ -3037,7 +3037,7 @@ build("Combat", function()
         })
         aimSection:AddColorPicker({
             Name = "FOV color",
-            Default = Color3.fromRGB(139, 92, 246),
+            Default = Color3.fromRGB(255, 45, 60),
             Alpha = false,
             Flag = flag("AimColor"),
             Callback = function(color)
@@ -3297,7 +3297,7 @@ build("Visuals", function()
         })
         espSection:AddColorPicker({
             Name = "ESP color",
-            Default = Color3.fromRGB(139, 92, 246),
+            Default = Color3.fromRGB(255, 45, 60),
             Alpha = false,
             Flag = flag("EspColor"),
             Callback = function(color)

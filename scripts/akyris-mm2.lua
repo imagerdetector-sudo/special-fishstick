@@ -40,7 +40,7 @@ local function isCurrentAkyris(lib)
     return type(lib) == "table"
         and type(lib.CreateWindow) == "function"
         and lib.DefaultLogo == AKYRIS_LOGO
-        and lib.Version == "2.4"
+        and lib.Version == "2.5"
 end
 
 local function loadAkyrisUI()
@@ -65,7 +65,7 @@ end
 local BASE_WINDOW_SIZE = Vector2.new(840, 550)
 local Window = Akyris:CreateWindow({
     Name = "Akyris Hub",
-    Subtitle = "MM2 Role Edition",
+    Subtitle = "MM2 Script",
     Theme = "Red",
     ToggleKey = Enum.KeyCode.RightShift,
     Watermark = true,
@@ -103,7 +103,7 @@ local State = {
     
     SeeRoles = false, ShowPlayerCards = true, HideSelfESP = false, RoundTimer = false,
     Fullbright = false, LowGraphics = false,
-    WorldTintEnabled = false, WorldTintColor = { 167, 139, 250 }, WorldTintStrength = 0.25,
+    WorldTintEnabled = false, WorldTintColor = { 255, 45, 60 }, WorldTintStrength = 0.25,
     Weather = "Clear",
     
     Fly = false, FlySpeed = 50,
@@ -118,7 +118,7 @@ local State = {
     XpCurveBase = 100,
     XpCurveGrowth = 1.25,
     
-    UIColor = { 139, 92, 246 },
+    UIColor = { 255, 45, 60 },
     UIScale = 1.0,
 }
 
@@ -156,8 +156,8 @@ local function recolorTopToggleButton(col)
 end
 
 local function applyUISettings()
-    local c = State.UIColor or { 139, 92, 246 }
-    local col = Color3.fromRGB(c[1] or 139, c[2] or 92, c[3] or 246)
+    local c = State.UIColor or { 255, 45, 60 }
+    local col = Color3.fromRGB(c[1] or 255, c[2] or 45, c[3] or 60)
 
     if Window.Theme and type(Window.Theme.SetAccent) == "function" then
         pcall(function() Window.Theme:SetAccent(col) end)
@@ -208,7 +208,7 @@ local function loadConfig()
 end
 
 
-local ICON_COLOR = Color3.fromRGB(167, 139, 250)
+local ICON_COLOR = Color3.fromRGB(255, 45, 60)
 local function clearIconHolder(tab)
     if not tab or not tab._button then return nil end
     local holder = tab._button:FindFirstChildOfClass("Frame")
@@ -414,7 +414,7 @@ Instance.new("UICorner", lockFrame).CornerRadius = UDim.new(1, 0)
 local lockStroke = Instance.new("UIStroke", lockFrame); lockStroke.Color = Color3.fromRGB(239, 68, 68); lockStroke.Thickness = 2
 local lockDot = Instance.new("Frame", lockFrame)
 lockDot.AnchorPoint = Vector2.new(0.5, 0.5); lockDot.Position = UDim2.fromScale(0.5, 0.5)
-lockDot.Size = UDim2.fromOffset(6, 6); lockDot.BackgroundColor3 = Color3.fromRGB(167, 139, 250); lockDot.BorderSizePixel = 0
+lockDot.Size = UDim2.fromOffset(6, 6); lockDot.BackgroundColor3 = Color3.fromRGB(255, 45, 60); lockDot.BorderSizePixel = 0
 Instance.new("UICorner", lockDot).CornerRadius = UDim.new(1, 0)
 local lockTag = Instance.new("TextLabel", lockFrame)
 lockTag.AnchorPoint = Vector2.new(0.5, 0); lockTag.Position = UDim2.new(0.5, 0, 1, 4)
@@ -431,13 +431,6 @@ local playersTab  = Window:AddTab({ Name = "Players",   Icon = "users",     Titl
 local statsTab    = Window:AddTab({ Name = "Stats",     Icon = "bar-chart", Title = "Player Stats" })
 local settingsTab = Window:AddTab({ Name = "Settings",  Icon = "settings",  Title = "Hub Settings" })
 
-setVectorIcon(sheriffTab,  "gun")
-setVectorIcon(murdererTab, "blade")
-setVectorIcon(farmTab,     "bars")
-setVectorIcon(visTab,      "eye")
-setVectorIcon(playersTab,  "users")
-setVectorIcon(statsTab,    "chart")
-setVectorIcon(settingsTab, "gear")
 
 
 local mm2PlayerData = {}
@@ -833,16 +826,16 @@ cfgSec:AddButton({ Name = "Load Config", Callback = function()
     Window:Notify({ Title = "Config", Content = ok and "Loaded settings." or "No saved config found.", Type = ok and "success" or "warning" })
 end })
 cfgSec:AddButton({ Name = "Reset Defaults", Callback = function()
-    State.UIColor = { 139, 92, 246 }; State.UIScale = 1.0
+    State.UIColor = { 255, 45, 60 }; State.UIScale = 1.0
     applyUISettings()
     Window:Notify({ Title = "Config", Content = "Reset UI settings.", Type = "info" })
 end })
 uiSec:AddDropdown({ Name = "UI Color", Options = { "Violet", "Blue", "Emerald", "Rose", "Amber", "Cyan" }, Default = "Violet", Callback = function(opt)
     local colors = {
-        Violet = { 139, 92, 246 }, Blue = { 59, 130, 246 }, Emerald = { 16, 185, 129 },
+        Red = { 255, 45, 60 }, Blue = { 59, 130, 246 }, Emerald = { 16, 185, 129 },
         Rose = { 244, 63, 94 }, Amber = { 245, 158, 11 }, Cyan = { 34, 211, 238 },
     }
-    State.UIColor = colors[opt] or { 139, 92, 246 }
+    State.UIColor = colors[opt] or { 255, 45, 60 }
     applyUISettings()
 end })
 uiSec:AddSlider({ Name = "UI Size", Min = 0.75, Max = 1.25, Increment = 0.05, Default = 1.0, Callback = function(v)
